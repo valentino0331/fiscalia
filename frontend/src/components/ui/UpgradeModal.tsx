@@ -145,7 +145,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 size={13} className="text-[#c9a84c] mt-0.5 flex-shrink-0" />
-                        <span>Soporte prioritario por WhatsApp</span>
+                        <span>Soporte técnico prioritario</span>
                       </li>
                     </ul>
                   </div>

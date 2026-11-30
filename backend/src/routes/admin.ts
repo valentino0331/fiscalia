@@ -1,10 +1,10 @@
 import { ProviderAdapter } from '../ai/providerAdapter';
 import { Router } from 'express';
-import { sql, eq, and, desc } from 'drizzle-orm';
+import { sql, eq, and, desc, or } from 'drizzle-orm';
 import bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 import { db } from '../db';
-import { users, subscriptions, conversations, questionUsageLogs } from '../db/schema';
+import { users, subscriptions, conversations, questionUsageLogs, contactMessages } from '../db/schema';
 import { requireAuth, requireAdmin } from '../middleware/auth';
 import { invalidateUserSubscriptionCache } from '../middleware/subscription';
 import { metrics } from '../lib/metrics';
@@ -937,6 +937,147 @@ adminRouter.post('/security/simulate-threat', requireAuth, requireAdmin, async (
     res.status(500).json({ error: 'Error al ejecutar simulación' });
   }
 });
+
+/**
+ * GET /admin/contact-messages
+ * Lista todos los mensajes de contacto con filtros por estado ('all' | 'pending' | 'attended'), búsqueda y conteo de estados.
+ */
+adminRouter.get('/contact-messages', requireAuth, requireAdmin, async (req: any, res) => {
+  try {
+    const { status, search, limit = '100', offset = '0' } = req.query;
+    const take = Math.min(Math.max(parseInt(String(limit), 10) || 50, 1), 200);
+    const skip = Math.max(parseInt(String(offset), 10) || 0, 0);
+
+    const conditions: any[] = [];
+
+    if (status && (status === 'pending' || status === 'attended')) {
+      conditions.push(eq(contactMessages.status, status));
+    }
+
+    if (search && typeof search === 'string' && search.trim().length > 0) {
+      const term = `%${search.trim().toLowerCase()}%`;
+      conditions.push(
+        or(
+          sql`lower(${contactMessages.email}) LIKE ${term}`,
+          sql`lower(${contactMessages.message}) LIKE ${term}`,
+          sql`lower(coalesce(${contactMessages.name}, '')) LIKE ${term}`
+        )
+      );
+    }
+
+    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+    const [rows, countRes, pendingRes, attendedRes] = await Promise.all([
+      db
+        .select()
+        .from(contactMessages)
+        .where(whereClause)
+        .orderBy(desc(contactMessages.createdAt))
+        .limit(take)
+        .offset(skip),
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(contactMessages)
+        .where(whereClause),
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(contactMessages)
+        .where(eq(contactMessages.status, 'pending')),
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(contactMessages)
+        .where(eq(contactMessages.status, 'attended')),
+    ]);
+
+    const total = countRes[0]?.count || 0;
+    const pendingCount = pendingRes[0]?.count || 0;
+    const attendedCount = attendedRes[0]?.count || 0;
+
+    res.json({
+      messages: rows,
+      total,
+      pendingCount,
+      attendedCount,
+    });
+  } catch (err: any) {
+    console.error('Error fetching contact messages:', err);
+    res.status(500).json({ error: 'Error al obtener mensajes de contacto' });
+  }
+});
+
+/**
+ * PATCH /admin/contact-messages/:id
+ * Cambia el estado de un mensaje a 'attended' o 'pending'.
+ */
+adminRouter.patch('/contact-messages/:id', requireAuth, requireAdmin, async (req: any, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!id) {
+      return res.status(400).json({ error: 'ID de mensaje requerido' });
+    }
+
+    if (status !== 'pending' && status !== 'attended') {
+      return res.status(400).json({ error: 'Estado inválido. Debe ser "pending" o "attended"' });
+    }
+
+    const attendedAt = status === 'attended' ? new Date() : null;
+
+    const [updated] = await db
+      .update(contactMessages)
+      .set({
+        status,
+        attendedAt,
+      })
+      .where(eq(contactMessages.id, id))
+      .returning();
+
+    if (!updated) {
+      return res.status(404).json({ error: 'Mensaje no encontrado' });
+    }
+
+    res.json({
+      success: true,
+      message: updated,
+    });
+  } catch (err: any) {
+    console.error('Error updating contact message:', err);
+    res.status(500).json({ error: 'Error al actualizar estado del mensaje' });
+  }
+});
+
+/**
+ * DELETE /admin/contact-messages/:id
+ * Elimina definitivamente un mensaje de contacto.
+ */
+adminRouter.delete('/contact-messages/:id', requireAuth, requireAdmin, async (req: any, res) => {
+  try {
+    const { id } = req.params;
+    if (!id) {
+      return res.status(400).json({ error: 'ID de mensaje requerido' });
+    }
+
+    const [deleted] = await db
+      .delete(contactMessages)
+      .where(eq(contactMessages.id, id))
+      .returning({ id: contactMessages.id });
+
+    if (!deleted) {
+      return res.status(404).json({ error: 'Mensaje no encontrado' });
+    }
+
+    res.json({
+      success: true,
+      id: deleted.id,
+      message: 'Mensaje eliminado correctamente',
+    });
+  } catch (err: any) {
+    console.error('Error deleting contact message:', err);
+    res.status(500).json({ error: 'Error al eliminar el mensaje' });
+  }
+});
+
 
 
 

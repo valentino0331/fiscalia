@@ -277,12 +277,10 @@ export default function Login() {
               </button>
 
               <a
-                href="https://wa.me/51929725274?text=Hola%20Hardman,%20necesito%20restablecer%20la%20contrase%C3%B1a%20de%20mi%20cuenta"
-                target="_blank"
-                rel="noreferrer"
+                href="/#contacto"
                 className="text-[10px] text-white/35 hover:text-white/60 transition-colors"
               >
-                ¿Olvidaste tu contraseña? Solicitar restablecimiento por WhatsApp
+                ¿Necesitas ayuda con tu cuenta? Contáctanos aquí
               </a>
             </div>
           </form>

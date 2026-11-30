@@ -127,6 +127,25 @@ export async function initNewTables() {
     console.warn('[DB] Nota sobre vector/legal_chunks (RAG utilizará fallback estático si no está disponible):', ragInitErr?.message || ragInitErr);
   }
 
+  // 8. Contact Messages (Buzón oficial de consultas y sugerencias desde Landing Page)
+  await sql`
+    CREATE TABLE IF NOT EXISTS contact_messages (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      email TEXT NOT NULL,
+      name TEXT,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TIMESTAMPTZ DEFAULT now(),
+      attended_at TIMESTAMPTZ
+    )
+  `;
+  await sql`
+    CREATE INDEX IF NOT EXISTS idx_contact_messages_status ON contact_messages(status)
+  `;
+  await sql`
+    CREATE INDEX IF NOT EXISTS idx_contact_messages_created_at ON contact_messages(created_at DESC)
+  `;
+
   console.log('[DB] Todas las tablas e índices de Neon PostgreSQL verificados correctamente.');
 }
 

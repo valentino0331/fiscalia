@@ -211,3 +211,13 @@ export interface AdminStats {
     error?: string
   }>
 }
+
+export interface ContactMessageItem {
+  id: string
+  email: string
+  name?: string | null
+  message: string
+  status: 'pending' | 'attended'
+  createdAt: string
+  attendedAt?: string | null
+}

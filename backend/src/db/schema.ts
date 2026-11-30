@@ -157,3 +157,20 @@ export const legalChunks = pgTable(
     sourceCodeIdx: index('idx_legal_chunks_source').on(table.sourceCode),
   })
 );
+
+export const contactMessages = pgTable(
+  'contact_messages',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    email: text('email').notNull(),
+    name: text('name'),
+    message: text('message').notNull(),
+    status: text('status').notNull().default('pending'), // 'pending' | 'attended'
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
+    attendedAt: timestamp('attended_at', { withTimezone: true }),
+  },
+  (table) => ({
+    statusIdx: index('idx_contact_messages_status').on(table.status),
+    createdAtIdx: index('idx_contact_messages_created_at').on(table.createdAt),
+  })
+);

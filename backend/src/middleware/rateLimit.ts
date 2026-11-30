@@ -108,3 +108,10 @@ export const audioRateLimiter = createRateLimiter({
   max: 25,
   message: 'Ha realizado múltiples solicitudes de voz en poco tiempo. Por favor espere unos instantes.',
 });
+
+// 4. Limiter para formulario de contacto y sugerencias: 5 envíos / 15 minutos por IP
+export const contactRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Has enviado varias consultas recientemente. Por favor espera unos minutos antes de enviar otra.',
+});

@@ -8,17 +8,17 @@ import {
   AlertTriangle, ArrowUpRight, Copy, Check, Download, Zap, PieChart,
   Server, Gauge, Database, Lock, CheckCheck, RefreshCcw,
   Trash2, UserPlus, Calendar, Clock, Crown, ShieldAlert, CheckCircle, X, Search,
-  Key, UserCheck, AlertCircle, ShieldCheck, Scale, Eye, EyeOff
+  Key, UserCheck, AlertCircle, ShieldCheck, Scale, Eye, EyeOff, Mail
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { api } from '@/lib/api'
 import { AGENTS } from '@/lib/agents'
-import type { AdminStats, BalancedScorecard, AdminUserItem } from '@/types'
+import type { AdminStats, BalancedScorecard, AdminUserItem, ContactMessageItem } from '@/types'
 import HardmanLogo from '@/components/brand/HardmanLogo'
 import CompliancePanel from '@/components/admin/CompliancePanel'
 import SecurityCenterPanel from '@/components/admin/SecurityCenterPanel'
 
-type DashboardTab = 'users' | 'scorecard' | 'operations' | 'capacity' | 'compliance' | 'security'
+type DashboardTab = 'users' | 'messages' | 'scorecard' | 'operations' | 'capacity' | 'compliance' | 'security'
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
@@ -30,6 +30,17 @@ export default function AdminDashboard() {
   const [refreshing, setRefreshing] = useState(false)
   const [activeTab, setActiveTab] = useState<DashboardTab>('users')
   const [copiedReport, setCopiedReport] = useState(false)
+
+  // ── Gestión de Mensajes de Contacto / Sugerencias ──
+  const [messagesList, setMessagesList] = useState<ContactMessageItem[]>([])
+  const [loadingMessages, setLoadingMessages] = useState(false)
+  const [messagesFilter, setMessagesFilter] = useState<'all' | 'pending' | 'attended'>('all')
+  const [messagesSearch, setMessagesSearch] = useState('')
+  const [pendingMessagesCount, setPendingMessagesCount] = useState(0)
+  const [attendedMessagesCount, setAttendedMessagesCount] = useState(0)
+  const [deleteConfirmMessage, setDeleteConfirmMessage] = useState<ContactMessageItem | null>(null)
+  const [updatingMessageId, setUpdatingMessageId] = useState<string | null>(null)
+  const [deletingMessageId, setDeletingMessageId] = useState<string | null>(null)
 
   // ── Gestión de Cuentas / Usuarios ──
   const [usersList, setUsersList] = useState<AdminUserItem[]>([])
@@ -91,6 +102,63 @@ export default function AdminDashboard() {
       console.error('Error fetching admin users:', err)
     } finally {
       setLoadingUsers(false)
+    }
+  }
+
+  const fetchMessages = async () => {
+    try {
+      setLoadingMessages(true)
+      const res = await api.admin.contactMessages()
+      setMessagesList(res.messages || [])
+      setPendingMessagesCount(res.pendingCount || 0)
+      setAttendedMessagesCount(res.attendedCount || 0)
+    } catch (err: any) {
+      console.error('Error fetching contact messages:', err)
+    } finally {
+      setLoadingMessages(false)
+    }
+  }
+
+  const handleToggleMessageStatus = async (msg: ContactMessageItem) => {
+    const nextStatus = msg.status === 'pending' ? 'attended' : 'pending'
+    try {
+      setUpdatingMessageId(msg.id)
+      await api.admin.updateContactMessageStatus(msg.id, nextStatus)
+      setMessagesList((prev) =>
+        prev.map((m) =>
+          m.id === msg.id
+            ? { ...m, status: nextStatus, attendedAt: nextStatus === 'attended' ? new Date().toISOString() : null }
+            : m
+        )
+      )
+      setPendingMessagesCount((c) => (nextStatus === 'attended' ? Math.max(0, c - 1) : c + 1))
+      setAttendedMessagesCount((c) => (nextStatus === 'attended' ? c + 1 : Math.max(0, c - 1)))
+      setActionNotice(
+        nextStatus === 'attended'
+          ? 'Mensaje marcado como atendido.'
+          : 'Mensaje marcado como pendiente.'
+      )
+      setTimeout(() => setActionNotice(null), 3000)
+    } catch (err: any) {
+      alert(err?.message || 'Error al actualizar estado del mensaje')
+    } finally {
+      setUpdatingMessageId(null)
+    }
+  }
+
+  const handleDeleteMessage = async (id: string) => {
+    try {
+      setDeletingMessageId(id)
+      await api.admin.deleteContactMessage(id)
+      setMessagesList((prev) => prev.filter((m) => m.id !== id))
+      setDeleteConfirmMessage(null)
+      setActionNotice('Mensaje eliminado permanentemente.')
+      setTimeout(() => setActionNotice(null), 3000)
+      fetchMessages()
+    } catch (err: any) {
+      alert(err?.message || 'Error al eliminar el mensaje')
+    } finally {
+      setDeletingMessageId(null)
     }
   }
 
@@ -248,7 +316,21 @@ export default function AdminDashboard() {
   useEffect(() => {
     fetchStats()
     fetchUsers()
+    fetchMessages()
   }, [])
+
+  const filteredMessages = useMemo(() => {
+    return messagesList.filter((m) => {
+      if (messagesFilter !== 'all' && m.status !== messagesFilter) return false
+      if (!messagesSearch.trim()) return true
+      const q = messagesSearch.toLowerCase().trim()
+      return (
+        m.email.toLowerCase().includes(q) ||
+        m.message.toLowerCase().includes(q) ||
+        (m.name && m.name.toLowerCase().includes(q))
+      )
+    })
+  }, [messagesList, messagesFilter, messagesSearch])
 
   const maxRegistrations = useMemo(() => {
     if (!stats || stats.registrations.length === 0) return 1
@@ -452,6 +534,28 @@ Fecha: ${new Date().toLocaleDateString('es-PE')}
               >
                 <Users size={13} />
                 Cuentas & Suscripciones ({usersList.length})
+              </button>
+              <button
+                onClick={() => setActiveTab('messages')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all whitespace-nowrap ${
+                  activeTab === 'messages'
+                    ? 'bg-[#c9a84c] text-[#111111] shadow-lg shadow-[#c9a84c]/20 font-semibold'
+                    : 'text-white/60 hover:text-white'
+                }`}
+              >
+                <MessageSquare size={13} />
+                <span>Buzón de Contacto ({messagesList.length})</span>
+                {pendingMessagesCount > 0 && (
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${
+                      activeTab === 'messages'
+                        ? 'bg-[#111111] text-[#c9a84c]'
+                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                    }`}
+                  >
+                    {pendingMessagesCount} pend.
+                  </span>
+                )}
               </button>
               <button
                 onClick={() => setActiveTab('scorecard')}
@@ -1150,6 +1254,275 @@ Fecha: ${new Date().toLocaleDateString('es-PE')}
                   </div>
                 )}
               </div>
+            </motion.div>
+          )}
+
+          {activeTab === 'messages' && (
+            <motion.div
+              key="messages-view"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="space-y-6"
+            >
+              {/* Resumen Superior de Métricas */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div
+                  className="p-5 rounded-2xl border transition-all"
+                  style={{ background: '#1a1a1a', borderColor: '#2a2a2a' }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-white/40">
+                      Total Mensajes Recibidos
+                    </span>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-white/5 border border-white/10 text-white/70">
+                      <MessageSquare size={14} />
+                    </div>
+                  </div>
+                  <div className="text-2xl font-light text-white">{messagesList.length}</div>
+                  <div className="text-[11px] text-white/40 mt-1">
+                    Consultas, sugerencias y reportes desde la landing page
+                  </div>
+                </div>
+
+                <div
+                  className="p-5 rounded-2xl border transition-all"
+                  style={{
+                    background: 'rgba(201, 168, 76, 0.05)',
+                    borderColor: 'rgba(201, 168, 76, 0.30)',
+                  }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#c9a84c]">
+                      Pendientes de Atención
+                    </span>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#c9a84c]/10 border border-[#c9a84c]/30 text-[#c9a84c]">
+                      <Clock size={14} />
+                    </div>
+                  </div>
+                  <div className="text-2xl font-light text-[#c9a84c]">{pendingMessagesCount}</div>
+                  <div className="text-[11px] text-[#c9a84c]/70 mt-1">
+                    Requieren respuesta o seguimiento administrativo
+                  </div>
+                </div>
+
+                <div
+                  className="p-5 rounded-2xl border transition-all"
+                  style={{
+                    background: 'rgba(52, 209, 122, 0.05)',
+                    borderColor: 'rgba(52, 209, 122, 0.30)',
+                  }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                      Atendidos / Resueltos
+                    </span>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                      <CheckCircle2 size={14} />
+                    </div>
+                  </div>
+                  <div className="text-2xl font-light text-emerald-400">{attendedMessagesCount}</div>
+                  <div className="text-[11px] text-emerald-400/70 mt-1">
+                    Mensajes gestionados exitosamente
+                  </div>
+                </div>
+              </div>
+
+              {/* Barra de Filtros, Búsqueda y Actualización */}
+              <div
+                className="p-4 rounded-2xl border flex flex-col md:flex-row items-center justify-between gap-3"
+                style={{ background: '#1a1a1a', borderColor: '#2a2a2a' }}
+              >
+                <div className="flex items-center gap-2 w-full md:w-auto">
+                  <div className="relative flex-1 md:w-80">
+                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+                    <input
+                      type="text"
+                      placeholder="Buscar por correo o contenido del mensaje..."
+                      value={messagesSearch}
+                      onChange={(e) => setMessagesSearch(e.target.value)}
+                      className="w-full bg-[#111111] border border-[#2a2a2a] rounded-xl pl-9 pr-7 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#c9a84c] transition-colors"
+                    />
+                    {messagesSearch && (
+                      <button
+                        onClick={() => setMessagesSearch('')}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    onClick={fetchMessages}
+                    disabled={loadingMessages}
+                    className="p-2 rounded-xl border border-[#2a2a2a] bg-[#111111] hover:border-[#c9a84c]/40 text-white/60 hover:text-white transition-colors"
+                    title="Actualizar bandeja"
+                  >
+                    <RefreshCw size={14} className={loadingMessages ? 'animate-spin text-[#c9a84c]' : ''} />
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5 w-full md:w-auto overflow-x-auto">
+                  <button
+                    onClick={() => setMessagesFilter('all')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      messagesFilter === 'all'
+                        ? 'bg-[#c9a84c] text-[#111111] font-semibold'
+                        : 'bg-[#111111] text-white/60 hover:text-white border border-[#2a2a2a]'
+                    }`}
+                  >
+                    Todos ({messagesList.length})
+                  </button>
+                  <button
+                    onClick={() => setMessagesFilter('pending')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      messagesFilter === 'pending'
+                        ? 'bg-amber-500 text-[#111111] font-semibold'
+                        : 'bg-[#111111] text-amber-400/80 hover:text-amber-300 border border-[#2a2a2a]'
+                    }`}
+                  >
+                    Pendientes ({pendingMessagesCount})
+                  </button>
+                  <button
+                    onClick={() => setMessagesFilter('attended')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      messagesFilter === 'attended'
+                        ? 'bg-emerald-500 text-[#111111] font-semibold'
+                        : 'bg-[#111111] text-emerald-400/80 hover:text-emerald-300 border border-[#2a2a2a]'
+                    }`}
+                  >
+                    Atendidos ({attendedMessagesCount})
+                  </button>
+                </div>
+              </div>
+
+              {/* Lista de Mensajes */}
+              {loadingMessages && messagesList.length === 0 ? (
+                <div className="p-12 text-center text-white/40 border border-[#2a2a2a] rounded-2xl bg-[#1a1a1a]">
+                  <RefreshCw size={24} className="animate-spin text-[#c9a84c] mx-auto mb-3" />
+                  <p className="text-xs">Cargando mensajes del buzón de contacto...</p>
+                </div>
+              ) : filteredMessages.length === 0 ? (
+                <div className="p-12 text-center border border-[#2a2a2a] rounded-2xl bg-[#1a1a1a]">
+                  <MessageSquare size={32} className="text-white/20 mx-auto mb-3" />
+                  <h3 className="text-sm font-medium text-white mb-1">No hay mensajes</h3>
+                  <p className="text-xs text-white/40 max-w-sm mx-auto">
+                    {messagesSearch
+                      ? 'No se encontraron mensajes que coincidan con los términos de búsqueda.'
+                      : messagesFilter === 'pending'
+                      ? '¡Excelente! No tienes mensajes pendientes de atender.'
+                      : 'Aún no se han recibido consultas desde la landing page.'}
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {filteredMessages.map((msg) => (
+                    <div
+                      key={msg.id}
+                      className="p-5 rounded-2xl border transition-all"
+                      style={{
+                        background: msg.status === 'pending' ? '#161616' : '#141414',
+                        borderColor: msg.status === 'pending' ? 'rgba(201, 168, 76, 0.28)' : '#262626',
+                      }}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
+                              msg.status === 'pending'
+                                ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                                : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                            }`}
+                          >
+                            {msg.status === 'pending' ? '● Pendiente' : '✓ Atendido'}
+                          </span>
+
+                          <span className="text-xs font-semibold text-white">
+                            {hideEmails ? maskEmail(msg.email) : msg.email}
+                          </span>
+
+                          {msg.name && (
+                            <span className="text-xs text-white/50">
+                              ({msg.name})
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-3 text-[11px] text-white/40">
+                          <span>
+                            {new Date(msg.createdAt).toLocaleString('es-PE', {
+                              dateStyle: 'medium',
+                              timeStyle: 'short',
+                            })}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Contenido del mensaje */}
+                      <div
+                        className="p-4 rounded-xl border mb-3.5 text-xs text-white/90 whitespace-pre-wrap leading-relaxed select-text font-sans"
+                        style={{ background: '#111111', borderColor: '#222222' }}
+                      >
+                        {msg.message}
+                      </div>
+
+                      {/* Botones de acción y estado */}
+                      <div className="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-white/5">
+                        <div className="text-[10px] text-white/40">
+                          {msg.status === 'attended' && msg.attendedAt && (
+                            <span>
+                              Atendido el: {new Date(msg.attendedAt).toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' })}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={`mailto:${msg.email}?subject=${encodeURIComponent('Respuesta a tu consulta en Hardman')}&body=${encodeURIComponent(
+                              `Estimado(a) ${msg.name || 'usuario'},\n\nRespecto a su consulta recibida en Hardman:\n"${msg.message.slice(0, 150)}${msg.message.length > 150 ? '...' : ''}"\n\n`
+                            )}`}
+                            className="px-2.5 py-1.5 rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] hover:border-[#c9a84c]/40 text-[11px] text-white/70 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                            title="Responder directamente por correo electrónico"
+                          >
+                            <Mail size={12} />
+                            <span>Responder por Correo</span>
+                          </a>
+
+                          <button
+                            onClick={() => handleToggleMessageStatus(msg)}
+                            disabled={updatingMessageId === msg.id}
+                            className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all inline-flex items-center gap-1.5 ${
+                              msg.status === 'pending'
+                                ? 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/30'
+                                : 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/10'
+                            }`}
+                          >
+                            <CheckCircle2 size={12} />
+                            <span>
+                              {updatingMessageId === msg.id
+                                ? 'Actualizando...'
+                                : msg.status === 'pending'
+                                ? 'Marcar como Atendido'
+                                : 'Marcar como Pendiente'}
+                            </span>
+                          </button>
+
+                          <button
+                            onClick={() => setDeleteConfirmMessage(msg)}
+                            disabled={deletingMessageId === msg.id}
+                            className="p-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors"
+                            title="Eliminar mensaje"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </motion.div>
           )}
 
@@ -1881,6 +2254,63 @@ Fecha: ${new Date().toLocaleDateString('es-PE')}
                     <>
                       <Trash2 size={13} />
                       <span>Sí, Eliminar Cuenta</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Modal de Confirmación para Eliminar Mensaje de Contacto */}
+        {deleteConfirmMessage && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+            <div
+              className="w-full max-w-md rounded-2xl border p-6 shadow-2xl relative"
+              style={{ background: '#1c1c1c', borderColor: '#2f2f2f' }}
+            >
+              <div className="flex items-center gap-3 text-rose-400 mb-3">
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                  <Trash2 size={20} />
+                </div>
+                <div>
+                  <h3 className="text-[16px] font-medium text-white">¿Eliminar mensaje de contacto?</h3>
+                  <p className="text-[10px] text-white/40">Esta acción no se puede revertir</p>
+                </div>
+              </div>
+
+              <p className="text-[12px] text-white/60 mb-3 leading-relaxed">
+                Estás a punto de eliminar de la base de datos el mensaje enviado por{' '}
+                <strong className="text-white">{deleteConfirmMessage.email}</strong>.
+              </p>
+
+              <div className="p-3 rounded-xl bg-[#242424] border border-[#2f2f2f] mb-4 text-[11px] text-white/70 italic line-clamp-3 select-text">
+                "{deleteConfirmMessage.message}"
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setDeleteConfirmMessage(null)}
+                  className="px-4 py-2 rounded-xl text-[12px] font-medium text-white/60 hover:text-white transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteMessage(deleteConfirmMessage.id)}
+                  disabled={Boolean(deletingMessageId)}
+                  className="px-4 py-2 rounded-xl text-[12px] font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-colors shadow-lg shadow-rose-600/30 flex items-center gap-1.5"
+                >
+                  {deletingMessageId === deleteConfirmMessage.id ? (
+                    <>
+                      <RefreshCw size={13} className="animate-spin" />
+                      <span>Eliminando...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 size={13} />
+                      <span>Sí, Eliminar Mensaje</span>
                     </>
                   )}
                 </button>

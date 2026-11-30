@@ -3540,6 +3540,7 @@
         <a href="#demostracion">DEMOSTRACIÓN</a>
         <a href="#planes">PLANES &amp; PRECIOS</a>
         <a href="#faq">PREGUNTAS</a>
+        <a href="#contacto">CONTACTO</a>
       </div>
       <div class="nav-actions">
         <a class="nav-login-btn" href="/login" target="_top">
@@ -4324,14 +4325,14 @@
               <li>Expedientes y carpetas fiscales de hasta 30 MB</li>
               <li>Escritos en Word formato judicial A4 de cada entidad</li>
               <li>Calculadoras ilimitadas (D.L. 728, Alimentos, PJ)</li>
-              <li>Soporte prioritario directo por WhatsApp</li>
+              <li>Soporte prioritario y atención personalizada</li>
             </ul>
             <a class="btn p buy" href="https://pay.hotmart.com/M107246567H?off=ayixxvun&bid=1791731521258" target="_top">Empezar con Senior</a>
           </div>
         </div>
 
         <div class="planes-yape-link">
-          ¿Prefieres pagar con Yape o Plin? <a href="https://wa.me/51929725274?text=Hola%20Hardman%2C%20quiero%20activar%20mi%20plan%20pagando%20por%20Yape%20o%20Plin" target="_blank" rel="noopener noreferrer">Paga por WhatsApp aquí &rarr;</a>
+          ¿Prefieres pagar con Yape o Plin? <a href="#contacto">Escríbenos en contacto para coordinar tu activación directa &rarr;</a>
         </div>
 
         <div class="roi">
@@ -4372,11 +4373,10 @@
           </svg>
           <h2>Garantía de primera demanda.</h2>
           <p class="lead" style="margin:0 auto 24px">Redacta una demanda real con Hardman. Si en los primeros 7 días no
-            te ahorra horas de trabajo procesal, escríbenos por WhatsApp y te reembolsamos el 100% de inmediato. Sin
+            te ahorra horas de trabajo procesal, escríbenos a través de nuestro formulario de contacto y te reembolsamos el 100% de inmediato. Sin
             preguntas ni letra chica.</p>
           <a class="btn g"
-            href="https://wa.me/51929725274?text=Hola%20Hardman%2C%20tengo%20una%20consulta%20antes%20de%20pagar%20mi%20plan">¿Tienes
-            dudas? Escríbenos por WhatsApp</a>
+            href="#contacto">¿Tienes dudas? Envíanos tu consulta aquí</a>
         </div>
       </div>
     </section>
@@ -4447,6 +4447,71 @@
       </div>
     </section>
 
+    <!-- SECCIÓN: CONTACTO Y SUGERENCIAS -->
+    <section id="contacto" style="scroll-margin-top: 84px; padding: 60px 0 40px; border-top: 1px solid rgba(255, 255, 255, 0.06);">
+      <div class="w w-narrow">
+        <div class="sec-hdr" style="text-align: center; margin-bottom: 28px;">
+          <div class="badge-gold" style="margin: 0 auto 12px; display: inline-flex;">CANAL OFICIAL</div>
+          <h2>¿Tienes alguna consulta?</h2>
+          <p class="lead" style="max-width: 580px; margin: 0 auto;">Déjanos tu mensaje y nuestro equipo lo revisará a la brevedad.</p>
+        </div>
+
+        <div class="contact-card" style="background: #141414; border: 1px solid rgba(201, 168, 76, 0.28); border-radius: 16px; padding: 32px 28px; box-shadow: 0 16px 40px rgba(0,0,0,0.5); max-width: 580px; margin: 0 auto;">
+          <form id="hardman-contact-form" novalidate>
+            <!-- Honeypot contra Bots (invisible para usuarios) -->
+            <div style="display:none !important;" aria-hidden="true">
+              <input type="text" name="hp_website" id="contact-hp-website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div style="margin-bottom: 18px;">
+              <label for="contact-email" style="display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #c9a84c; margin-bottom: 6px;">
+                Correo electrónico <span style="color:#e53e3e">*</span>
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                required
+                placeholder="correo@ejemplo.com"
+                style="width: 100%; box-sizing: border-box; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.12); border-radius: 9px; padding: 12px 14px; font-size: 0.95rem; color: #f4f1ea; outline: none; transition: border-color 0.2s; font-family: inherit;"
+              />
+            </div>
+
+            <div style="margin-bottom: 22px;">
+              <label for="contact-message" style="display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #c9a84c; margin-bottom: 6px;">
+                Tu mensaje <span style="color:#e53e3e">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows="4"
+                placeholder="Escribe tu consulta, sugerencia o comentario..."
+                style="width: 100%; box-sizing: border-box; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.12); border-radius: 9px; padding: 12px 14px; font-size: 0.95rem; color: #f4f1ea; outline: none; resize: vertical; min-height: 110px; transition: border-color 0.2s; font-family: inherit; line-height: 1.5;"
+              ></textarea>
+            </div>
+
+            <div id="contact-form-feedback" style="display: none; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 0.88rem; line-height: 1.4;"></div>
+
+            <button
+              type="submit"
+              id="contact-submit-btn"
+              class="btn p"
+              style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; padding: 13px 20px; cursor: pointer; border: none; font-weight: 700;"
+            >
+              <span id="contact-btn-text">Enviar mensaje</span>
+              <svg id="contact-btn-spinner" style="display:none; width:16px; height:16px; animation: spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" /></svg>
+            </button>
+
+            <p style="margin-top: 14px; font-size: 0.78rem; color: #888888; text-align: center; line-height: 1.4;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Los mensajes serán revisados por el administrador de Hardman.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -4463,20 +4528,12 @@
         <span class="footer-sep">•</span>
         <button type="button" id="btn-open-privacidad" class="footer-link-btn">Política de Privacidad</button>
         <span class="footer-sep">•</span>
-        <a href="https://wa.me/51929725274?text=Hola%20Hardman%2C%20tengo%20una%20consulta%20de%20contacto" target="_blank" rel="noopener noreferrer" class="footer-link-a">Contacto</a>
+        <a href="#contacto" class="footer-link-a">Contacto</a>
         <span class="footer-sep">•</span>
         <a href="/login" target="_top" class="footer-link-login">Iniciar Sesión</a>
       </div>
     </div>
   </footer>
-
-  <!-- BOTÓN FLOTANTE CIRCULAR DE WHATSAPP (SOLO ÍCONO) -->
-  <a class="float-wa" id="wa-float-btn" href="https://wa.me/51929725274?text=Hola%20Hardman%2C%20tengo%20una%20consulta%20antes%20de%20activar%20mi%20plan" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Oficial" title="Chatear por WhatsApp">
-    <span class="float-wa-ping"></span>
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.476-.15-.677.15-.2.301-.777.978-.952 1.179-.176.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.451-.527.151-.175.201-.301.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.631-.927-2.234-.244-.587-.492-.507-.677-.517-.175-.009-.376-.011-.577-.011s-.527.075-.803.376c-.276.301-1.054 1.029-1.054 2.509 0 1.48 1.079 2.909 1.23 3.109.15.2 2.122 3.24 5.14 4.544.718.31 1.279.496 1.716.635.722.23 1.379.197 1.9-.119.58-.352 1.78-.27 2.03-1.428.25-.157.25-.292.175-.442-.075-.15-.276-.226-.577-.376zm-5.453 7.371a9.923 9.923 0 0 1-5.07-1.39l-.364-.216-3.77.989 1.006-3.674-.236-.376a9.927 9.927 0 0 1-1.521-5.263c0-5.498 4.475-9.973 9.977-9.973 2.664 0 5.168 1.038 7.051 2.923a9.932 9.932 0 0 1 2.922 7.052c0 5.5-4.474 9.974-9.996 9.974zm8.474-18.448A11.895 11.895 0 0 0 12.019.001c-6.58 0-11.933 5.353-11.933 11.934 0 2.102.548 4.156 1.59 5.961L0 24l6.269-1.644a11.91 11.91 0 0 0 5.75 1.472h.005c6.58 0 11.934-5.353 11.934-11.934 0-3.189-1.242-6.188-3.465-8.415z"/>
-    </svg>
-  </a>
 
   <!-- MODAL LEGAL: TÉRMINOS Y POLÍTICA DE PRIVACIDAD -->
   <div id="legal-modal" class="legal-modal" aria-hidden="true" role="dialog" aria-modal="true">
@@ -4508,7 +4565,7 @@
         <h4>2. Seguridad en Pagos y Transacciones</h4>
         <p>Los datos de facturación y tarjetas de crédito son procesados íntegramente por Hotmart bajo certificación bancaria PCI-DSS Level 1. Hardman no tiene acceso ni almacena números de tarjeta ni claves personales.</p>
         <h4>3. Ejercicio de Derechos ARCO</h4>
-        <p>El usuario podrá ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición en cualquier momento comunicándose con nuestra línea oficial de soporte legal en WhatsApp (+51 929 725 274).</p>
+        <p>El usuario podrá ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición en cualquier momento a través de nuestro apartado oficial de contacto y soporte legal.</p>
       </div>
     </div>
   </div>
@@ -5257,41 +5314,152 @@
         if (form) {
           form.addEventListener('submit', function(e) {
             e.preventDefault();
-            var phone = (phoneInput.value || '').trim().replace(/\D/g, '');
-            var name = (nameInput.value || '').trim() || 'Colega';
+            var emailEl = document.getElementById('exit-lead-email') || phoneInput;
+            var emailVal = (emailEl && emailEl.value ? emailEl.value : '').trim();
+            var name = (nameInput && nameInput.value ? nameInput.value : '').trim() || 'Colega';
 
-            if (phone.length !== 9) {
-              alert('Por favor, ingresa un número de WhatsApp peruano válido de 9 dígitos.');
-              phoneInput.focus();
+            if (!emailVal || emailVal.indexOf('@') === -1) {
+              alert('Por favor, ingresa un correo electrónico válido para enviarte el pack.');
+              if (emailEl) emailEl.focus();
               return;
             }
 
             // Guardar localmente
             try {
               var existing = JSON.parse(localStorage.getItem('hardman_leads_captured') || '[]');
-              existing.push({ phone: phone, name: name, date: new Date().toISOString() });
+              existing.push({ email: emailVal, name: name, date: new Date().toISOString() });
               localStorage.setItem('hardman_leads_captured', JSON.stringify(existing));
             } catch (e) {}
 
-            // Intentar notificar backend
+            // Notificar backend como consulta/lead
             try {
-              fetch('/api/leads', {
+              var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                ? 'http://localhost:3001'
+                : 'https://fiscalia-t0bl.onrender.com';
+              fetch(API_BASE + '/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone: phone, name: name, source: 'exit_intent_demandas_pack' })
+                body: JSON.stringify({
+                  email: emailVal,
+                  name: name,
+                  message: 'Solicitud desde Landing: Pack GRATIS de 3 Modelos Oficiales de Demandas 2026 (.docx)'
+                })
               }).catch(function() {});
             } catch (e) {}
 
-            var msg = 'Hola Hardman, soy ' + name + '. Acabo de solicitar en la web el Pack GRATIS de 3 Modelos Oficiales de Demandas 2026 (.docx). Mi WhatsApp es ' + phone + '. Por favor envíenmelo.';
-            var waUrl = 'https://wa.me/51929725274?text=' + encodeURIComponent(msg);
-
-            if (waDirectBtn) waDirectBtn.href = waUrl;
             form.style.display = 'none';
             if (successBox) successBox.style.display = 'block';
-
-            window.open(waUrl, '_blank');
           });
         }
+      })();
+
+      // =========================================================
+      // FORMULARIO OFICIAL DE CONTACTO Y SUGERENCIAS
+      // =========================================================
+      (function initContactForm() {
+        var form = document.getElementById('hardman-contact-form');
+        if (!form) return;
+
+        var emailInput = document.getElementById('contact-email');
+        var messageInput = document.getElementById('contact-message');
+        var hpInput = document.getElementById('contact-hp-website');
+        var submitBtn = document.getElementById('contact-submit-btn');
+        var btnText = document.getElementById('contact-btn-text');
+        var spinner = document.getElementById('contact-btn-spinner');
+        var feedback = document.getElementById('contact-form-feedback');
+
+        function showFeedback(type, text) {
+          if (!feedback) return;
+          feedback.style.display = 'block';
+          if (type === 'success') {
+            feedback.style.background = 'rgba(16, 185, 129, 0.12)';
+            feedback.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+            feedback.style.color = '#34d399';
+          } else {
+            feedback.style.background = 'rgba(239, 68, 68, 0.12)';
+            feedback.style.border = '1px solid rgba(239, 68, 68, 0.35)';
+            feedback.style.color = '#f87171';
+          }
+          feedback.innerHTML = text;
+        }
+
+        function setLoading(loading) {
+          if (!submitBtn) return;
+          submitBtn.disabled = loading;
+          if (loading) {
+            if (btnText) btnText.textContent = 'Enviando...';
+            if (spinner) spinner.style.display = 'inline-block';
+            submitBtn.style.opacity = '0.75';
+          } else {
+            if (btnText) btnText.textContent = 'Enviar mensaje';
+            if (spinner) spinner.style.display = 'none';
+            submitBtn.style.opacity = '1';
+          }
+        }
+
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (feedback) feedback.style.display = 'none';
+
+          var email = (emailInput && emailInput.value ? emailInput.value : '').trim();
+          var message = (messageInput && messageInput.value ? messageInput.value : '').trim();
+          var hp = hpInput ? hpInput.value : '';
+
+          if (!email) {
+            showFeedback('error', 'Por favor ingresa tu correo electrónico.');
+            if (emailInput) emailInput.focus();
+            return;
+          }
+
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(email)) {
+            showFeedback('error', 'Por favor ingresa un correo electrónico válido.');
+            if (emailInput) emailInput.focus();
+            return;
+          }
+
+          if (!message || message.length < 5) {
+            showFeedback('error', 'Por favor escribe tu consulta o comentario (mínimo 5 caracteres).');
+            if (messageInput) messageInput.focus();
+            return;
+          }
+
+          setLoading(true);
+
+          var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+            ? 'http://localhost:3001'
+            : 'https://fiscalia-t0bl.onrender.com';
+
+          fetch(API_BASE + '/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              email: email,
+              message: message,
+              hp_website: hp
+            })
+          })
+          .then(function(res) {
+            return res.json().then(function(data) {
+              if (!res.ok) {
+                throw new Error(data.error || 'Ocurrió un error al enviar el mensaje');
+              }
+              return data;
+            });
+          })
+          .then(function(data) {
+            setLoading(false);
+            showFeedback('success', '✓ ' + (data.message || '¡Tu mensaje ha sido enviado exitosamente! Nuestro equipo lo revisará a la brevedad.'));
+            form.reset();
+          })
+          .catch(function(err) {
+            setLoading(false);
+            showFeedback('error', err.message || 'No fue posible enviar el mensaje. Por favor intenta nuevamente.');
+          });
+        });
       })();
 
       
@@ -5360,22 +5528,20 @@
       </div>
 
       <p class="exit-modal-call">
-        👉 <strong>Déjanos tu WhatsApp</strong> para enviártelo de inmediato:
+        👉 <strong>Ingresa tu correo electrónico</strong> para recibir el pack de modelos Word:
       </p>
 
       <form id="exit-lead-form" class="exit-modal-form">
-        <div class="exit-input-group">
-          <span class="exit-country-flag">🇵🇪 +51</span>
+        <div class="exit-input-group" style="padding: 0;">
           <input
-            type="tel"
-            id="exit-lead-phone"
-            name="phone"
-            placeholder="9XX XXX XXX"
-            pattern="[0-9]{9}"
-            maxlength="9"
+            type="email"
+            id="exit-lead-email"
+            name="email"
+            placeholder="correo@ejemplo.com"
             required
             class="exit-input"
-            aria-label="Número de WhatsApp"
+            aria-label="Correo electrónico"
+            style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 8px;"
           />
         </div>
         <input
@@ -5387,15 +5553,14 @@
           aria-label="Nombre del abogado"
         />
         <button type="submit" class="exit-modal-submit" id="exit-lead-submit-btn">
-          <span>ENVIARME EL PACK POR WHATSAPP ➔</span>
+          <span>DESCARGAR PACK DE DEMANDAS AHORA ➔</span>
         </button>
       </form>
 
       <div class="exit-modal-success" id="exit-lead-success" style="display: none;">
         <div class="success-ico">✓</div>
         <h4>¡Listo, Dr(a)!</h4>
-        <p>Tu solicitud ha sido registrada. Abriendo tu WhatsApp para entregarte los archivos Word editables...</p>
-        <a id="exit-lead-wa-direct" class="btn p" href="#" target="_blank" style="margin-top: 10px; width: 100%; text-align: center;">Abrir WhatsApp Ahora ➔</a>
+        <p>Tu solicitud ha sido registrada correctamente. Revisa tu correo electrónico para acceder al pack de modelos Word editables.</p>
       </div>
 
       <div class="exit-modal-privacy">

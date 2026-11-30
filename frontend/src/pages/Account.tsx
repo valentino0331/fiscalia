@@ -312,7 +312,7 @@ export default function Account() {
                   <p className="text-[11px] font-light" style={{ color: 'rgba(255,255,255,0.40)' }}>
                     {data?.subscription?.plan === 'junior' || data?.subscription?.plan === 'normal'
                       ? '50 consultas mensuales con acceso a los 8 agentes especializados y subida de expedientes.'
-                      : '250 consultas mensuales con acceso a los 8 agentes especializados, expedientes completos y soporte WhatsApp prioritario.'}
+                      : '250 consultas mensuales con acceso a los 8 agentes especializados, expedientes completos y soporte técnico prioritario.'}
                   </p>
                 </div>
                 <div
@@ -420,7 +420,7 @@ export default function Account() {
                       </li>
                       <li className="flex items-center gap-1.5">
                         <CheckCircle2 size={12} className="text-[#c9a84c] flex-shrink-0" />
-                        <span className="font-semibold text-white">Soporte por WhatsApp prioritario (929 725 274)</span>
+                        <span className="font-semibold text-white">Soporte técnico prioritario y personalizado</span>
                       </li>
                       <li className="flex items-center gap-1.5">
                         <CheckCircle2 size={12} className="text-[#c9a84c] flex-shrink-0" />

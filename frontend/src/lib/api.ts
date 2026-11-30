@@ -450,6 +450,28 @@ export const api = {
       request<any>('/admin/security'),
     simulateThreat: (type: string) =>
       request<any>('/admin/security/simulate-threat', { method: 'POST', body: JSON.stringify({ type }) }),
+    contactMessages: (params?: { status?: string; search?: string; limit?: number }) => {
+      const q = new URLSearchParams()
+      if (params?.status) q.set('status', params.status)
+      if (params?.search) q.set('search', params.search)
+      if (params?.limit) q.set('limit', String(params.limit))
+      const qs = q.toString() ? `?${q.toString()}` : ''
+      return request<{
+        messages: import('@/types').ContactMessageItem[]
+        total: number
+        pendingCount: number
+        attendedCount: number
+      }>(`/admin/contact-messages${qs}`)
+    },
+    updateContactMessageStatus: (id: string, status: 'pending' | 'attended') =>
+      request<{ success: boolean; message: import('@/types').ContactMessageItem }>(`/admin/contact-messages/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      }),
+    deleteContactMessage: (id: string) =>
+      request<{ success: boolean; id: string; message: string }>(`/admin/contact-messages/${id}`, {
+        method: 'DELETE',
+      }),
   },
 
   saved: {
