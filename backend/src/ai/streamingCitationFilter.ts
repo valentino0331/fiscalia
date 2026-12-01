@@ -16,13 +16,14 @@
 
 import { VERIFIED_JURISPRUDENCE_REGISTRY } from './legalCitationValidator';
 import { LegalSourceRegistry, validateStatutoryArticle } from './legalSourceRegistry';
+import { stripEmojis } from './textStyle';
 
 export class StreamingCitationFilter {
   private buffer: string = '';
   private outCallback: (chunk: string) => void;
   private recentEmittedText: string = '';
   private unverifiedCitations: string[] = [];
-  private static readonly TRIGGER_REGEX = /(?:casaci[óo]n|cas\.|acuerdo\s+plenario|ap\s*\d|pleno\s+casatorio|pleno\s+jurisdiccional|rtf\s*(?:n[°º.]?)?|directiva\s*(?:oece|osce)|resoluci[óo]n\s+(?:del\s+tribunal\s+fiscal|de\s+oefa|del\s+tfa|de\s+indecopi)|ley\s*(?:n[°º.]?\s*)?30225|d\.?\s*s\.?\s*004[-–]2019|ley\s*(?:n[°º.]?\s*)?28677|c[óo]digo\s+civil\s+federal|ley\s+de\s+enjuiciamiento|c[óo]digo\s+general\s+del\s+proceso|c[óo]digo\s+nacional\s+de\s+procedimientos\s+penales|suprema\s+corte\s+de\s+justicia\s+de\s+la\s+naci[óo]n|estatuto\s+de\s+los\s+trabajadores|ley\s+federal\s+del\s+trabajo|c[óo]digo\s+fiscal\s+de\s+la\s+federaci[óo]n|prodecon|ley\s+general\s+de\s+sociedades\s+mercantiles|ley\s+de\s+sociedades\s+de\s+capital|ley\s+de\s+minas|tacrc|tribunal\s+supremo\s+espa[ñn]ol|art[íi]culo\s*\d+|art\.\s*\d+)/i;
+  private static readonly TRIGGER_REGEX = /(?:casaci[óo]n|cas\.|acuerdo\s+plenario|ap\s*\d|pleno\s+casatorio|pleno\s+jurisdiccional|stc\s*(?:n[°º.]?)?|exp(?:ediente)?\.?\s*(?:n[°º.]?)?\s*\d{3,5}[-–]\d{4}[-–][a-z]{2,5}\/tc|rtf\s*(?:n[°º.]?)?|directiva\s*(?:oece|osce)|resoluci[óo]n\s+(?:del\s+tribunal\s+fiscal|de\s+oefa|del\s+tfa|de\s+indecopi)|ley\s*(?:n[°º.]?\s*)?30225|d\.?\s*s\.?\s*004[-–]2019|ley\s*(?:n[°º.]?\s*)?28677|c[óo]digo\s+civil\s+federal|ley\s+de\s+enjuiciamiento|c[óo]digo\s+general\s+del\s+proceso|c[óo]digo\s+nacional\s+de\s+procedimientos\s+penales|suprema\s+corte\s+de\s+justicia\s+de\s+la\s+naci[óo]n|estatuto\s+de\s+los\s+trabajadores|ley\s+federal\s+del\s+trabajo|c[óo]digo\s+fiscal\s+de\s+la\s+federaci[óo]n|prodecon|ley\s+general\s+de\s+sociedades\s+mercantiles|ley\s+de\s+sociedades\s+de\s+capital|ley\s+de\s+minas|tacrc|tribunal\s+supremo\s+espa[ñn]ol|art[íi]culo\s*\d+|art\.\s*\d+)/i;
   private static readonly SAFE_LOOKAHEAD = 25; // Longitud máxima para no cortar una palabra trigger
 
   constructor(outCallback: (chunk: string) => void) {
@@ -39,6 +40,8 @@ export class StreamingCitationFilter {
    * Procesa un fragmento de texto entrante del LLM
    */
   public processChunk(chunk: string): void {
+    if (!chunk) return;
+    chunk = stripEmojis(chunk);
     if (!chunk) return;
     this.buffer += chunk;
     this.drainBuffer(false);
@@ -179,6 +182,34 @@ export class StreamingCitationFilter {
         continue;
       }
 
+      // Patrón de Sentencias del Tribunal Constitucional (Exp. N° ... /TC o STC N° ... /TC)
+      const stcRegex = /^(?:STC|Sentencia\s+del\s+Tribunal\s+Constitucional|Exp(?:ediente)?\.?)\s*(?:N[°º.]?|Nro\.?)?\s*([0-9]{3,5})[-–]([0-9]{4})[-–]([A-Z]{2,5}\/TC)([,\.;\s\n]|$)/i;
+      const stcMatch = this.buffer.match(stcRegex);
+      if (stcMatch) {
+        const expNum = stcMatch[1].padStart(5, '0');
+        const expYear = stcMatch[2];
+        const processType = stcMatch[3].toUpperCase();
+        const trailing = stcMatch[4] || '';
+        const rawText = stcMatch[0].slice(0, stcMatch[0].length - trailing.length).trim();
+        const lookupKey = `${expNum}-${expYear}-${processType}`;
+        const shortAlt = `${parseInt(expNum, 10)}-${expYear}`;
+
+        const isVerified = Boolean(
+          LegalSourceRegistry.getByShortKey(lookupKey) ||
+          VERIFIED_JURISPRUDENCE_REGISTRY[lookupKey] ||
+          VERIFIED_JURISPRUDENCE_REGISTRY[shortAlt]
+        );
+
+        if (isVerified) {
+          this.emit(rawText + trailing);
+        } else {
+          this.unverifiedCitations.push(rawText);
+          this.emit(`[sentencia TC pendiente de verificación documental en jurisprudencia.sedetc.gob.pe]${trailing}`);
+        }
+        this.buffer = this.buffer.slice(stcMatch[0].length);
+        continue;
+      }
+
       // Patrón de RTF, Resoluciones Administrativas y Directivas no verificadas
       const rtfRegex = /^(?:RTF\s*(?:N[°º.]?|Nro\.?)?\s*([0-9]{1,6}(?:[-–][0-9]{1,2})?[-–][0-9]{4})|Resoluci[óo]n\s+(?:del\s+Tribunal\s+Fiscal|de\s+OEFA|del\s+TFA|de\s+INDECOPI)\s*N[°º.]?\s*([0-9A-Za-z\/\-]+)|Directiva\s*(?:OECE|OSCE)\s*N[°º.]?\s*([0-9]{1,4}[-–/][0-9]{4}(?:[-–][A-Za-z0-9]+)?))([,\.;\s\n]|$)/i;
       const rtfMatch = this.buffer.match(rtfRegex);
@@ -292,7 +323,7 @@ export class StreamingCitationFilter {
     this.drainBuffer(true);
 
     if (this.unverifiedCitations.length > 0) {
-      const disclaimer = `\n\n> ⚖️ **NOTA DE RIGOR Y AUDITORÍA PROCESAL (ESTÁNDAR HARDMAN):**\n` +
+      const disclaimer = `\n\n> **NOTA DE RIGOR Y AUDITORÍA PROCESAL (ESTÁNDAR HARDMAN):**\n` +
         this.unverifiedCitations.map(c => `> • **${c}:** No he podido verificar esta referencia en las fuentes jurídicas disponibles. No puedo presentarla como una cita auténtica ni utilizarla como fundamento confirmado. Al no existir fuente comprobable del expediente citado, se ha desclasificado y retirado el número judicial para evitar temeridad procesal, debiendo sustentarse la pretensión directamente en las normas legales aplicables.\n`).join('');
       this.emit(disclaimer);
     }

@@ -13,6 +13,7 @@ import { metrics } from '../lib/metrics';
 import { generateSpeech } from '../lib/tts';
 import { getSpijLegalGrounding, JURISPRUDENCE_COMPENDIUM, NORMATIVE_REFORMS_COMPENDIUM } from '../lib/spijLegalEngine';
 import { getRagContext } from '../lib/ragEngine';
+import { OFFICIAL_PERUVIAN_PORTALS, getOfficialSourcesGrounding } from '../lib/officialSourcesConnector';
 
 import { chatRateLimiter, audioRateLimiter } from '../middleware/rateLimit';
 import { encryptConversationMessages, encryptTitle } from '../lib/encryption';
@@ -46,6 +47,33 @@ chatRouter.get('/spij/compendium', (req, res) => {
     reformsCount: reforms.length,
     reforms,
   });
+});
+
+// Registro de portales oficiales peruanos integrados y verificación en vivo (autenticado)
+chatRouter.get('/official-sources', (_, res) => {
+  res.json({
+    status: process.env.OFFICIAL_PORTALS_ENABLED === 'false' ? 'disabled' : 'active',
+    portals: OFFICIAL_PERUVIAN_PORTALS,
+    webGroundingPlugin: process.env.OPENROUTER_WEB_GROUNDING === 'true',
+  });
+});
+
+chatRouter.get('/official-sources/verify', chatRateLimiter, requireAuth, async (req, res) => {
+  try {
+    const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 200) : '';
+    if (q.length < 3) {
+      return res.status(400).json({ error: 'Debe proporcionar al menos 3 caracteres en el parámetro q.' });
+    }
+    const result = await getOfficialSourcesGrounding(q);
+    res.json({
+      query: q,
+      hitsCount: result.hits.length,
+      hits: result.hits,
+      mentionsCejExpediente: result.mentionsCejExpediente,
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: 'No se pudo consultar los portales oficiales en este momento.' });
+  }
 });
 
 function getAudioFormat(mime: string, originalName?: string): { mimeType: string; filename: string } {

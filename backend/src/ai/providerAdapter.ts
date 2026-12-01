@@ -101,13 +101,25 @@ export class ProviderAdapter {
         headers['X-Correlation-ID'] = correlationId;
       }
 
-      const payload = {
+      const payload: Record<string, any> = {
         model: effectiveModel,
         messages: budget.sanitizedMessages,
         temperature: typeof temperature === 'number' ? temperature : 0.0, // Determinismo estricto para análisis y redacción jurídica
         max_tokens: budget.maxTokens,
         stream: isStream,
       };
+
+      // Grounding web opcional vía OpenRouter restringido a portales oficiales del Perú
+      if (process.env.OPENROUTER_WEB_GROUNDING === 'true') {
+        payload.plugins = [
+          {
+            id: 'web',
+            max_results: 4,
+            search_prompt:
+              'Consulta exclusivamente portales oficiales del Estado Peruano: site:leyes.congreso.gob.pe OR site:diariooficial.elperuano.pe OR site:busquedas.elperuano.pe OR site:spijweb.minjus.gob.pe OR site:tc.gob.pe OR site:jurisprudencia.sedetc.gob.pe OR site:jurisprudencia.pj.gob.pe OR site:gob.pe',
+          },
+        ];
+      }
 
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
