@@ -112,12 +112,12 @@ webhooksRouter.post('/hotmart', async (req, res) => {
       const periodEnd = new Date();
       periodEnd.setDate(periodEnd.getDate() + 30);
 
-      // Detectar plan dinámicamente según código exacto de oferta Hotmart, nombre de plan o precio (Junior: S/39, Senior: S/69)
+      // Detectar plan dinámicamente según código exacto de oferta Hotmart, nombre de plan o precio (Junior: S/49.90, Senior: S/79.90)
       const rawPlanName = String(data?.subscription?.plan?.name || '').toLowerCase().trim();
       const rawOffer = String(data?.purchase?.offer?.code || data?.purchase?.offer?.name || '').toLowerCase().trim();
       const priceVal = Number(data?.purchase?.price?.value ?? data?.purchase?.original_offer_price?.value ?? 0);
 
-      // ayixxvun = Senior (S/ 69), hm1anfcw = Junior (S/ 39)
+      // ayixxvun = Senior (S/ 79.90), hm1anfcw = Junior (S/ 49.90)
       const isSenior = rawOffer === 'ayixxvun' || rawPlanName.includes('senior') || rawOffer.includes('senior') || priceVal >= 60;
       const assignedPlan: 'junior' | 'senior' = isSenior ? 'senior' : 'junior';
 
@@ -350,7 +350,7 @@ webhooksRouter.post('/mercadopago', async (req, res) => {
 
       const priceVal = Number(payment?.transaction_amount || 0);
       const description = String(payment?.description || '').toLowerCase();
-      const isSenior = priceVal >= 60 || description.includes('senior') || description.includes('69');
+      const isSenior = priceVal >= 60 || description.includes('senior') || description.includes('79') || description.includes('69');
       const assignedPlan: 'junior' | 'senior' = isSenior ? 'senior' : 'junior';
 
       const firstName = payment?.payer?.first_name || '';

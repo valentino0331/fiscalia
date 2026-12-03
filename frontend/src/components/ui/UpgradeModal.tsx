@@ -71,7 +71,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                       Plan Junior
                     </span>
                     <div className="flex items-baseline gap-1.5 mb-2">
-                      <span className="text-2xl sm:text-3xl font-bold text-white">S/ 39</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-white">S/ 49.90</span>
                       <span className="text-xs text-white/40">/ mes</span>
                     </div>
                     <p className="text-[11px] text-white/60 font-light mb-4">
@@ -124,7 +124,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                       Plan Senior
                     </span>
                     <div className="flex items-baseline gap-1.5 mb-2">
-                      <span className="text-2xl sm:text-3xl font-bold text-white">S/ 69</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-white">S/ 79.90</span>
                       <span className="text-xs text-white/40">/ mes</span>
                     </div>
                     <p className="text-[11px] text-white/60 font-light mb-4">
@@ -293,7 +293,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#c9a84c]">
                     PASA AL PLAN SENIOR (250 CONSULTAS)
                   </span>
-                  <span className="text-xs font-bold text-white">S/ 69 / mes</span>
+                  <span className="text-xs font-bold text-white">S/ 79.90 / mes</span>
                 </div>
                 <p className="text-xs text-white/80 font-light mb-3 leading-relaxed">
                   Multiplica tu capacidad x5 por solo S/ 30 más al mes y litiga con máxima potencia para tu estudio jurídico.
@@ -325,7 +325,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                   style={{ background: '#c9a84c' }}
                 >
                   <Zap size={14} />
-                  Actualizar a Plan Senior (S/ 69)
+                  Actualizar a Plan Senior (S/ 79.90)
                   <ArrowRight size={13} />
                 </a>
               </div>

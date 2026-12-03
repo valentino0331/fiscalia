@@ -2688,7 +2688,7 @@ export default function Chat() {
                       }}
                     >
                       <Zap size={14} fill="#000" />
-                      <span>{isDemo ? 'Ver Planes (Desde S/ 39)' : 'Mejorar Plan'}</span>
+                      <span>{isDemo ? 'Ver Planes (Desde S/ 49.90)' : 'Mejorar Plan'}</span>
                       <ArrowRight size={14} />
                     </button>
                   </div>
