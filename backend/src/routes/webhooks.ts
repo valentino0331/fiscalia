@@ -117,8 +117,8 @@ webhooksRouter.post('/hotmart', async (req, res) => {
       const rawOffer = String(data?.purchase?.offer?.code || data?.purchase?.offer?.name || '').toLowerCase().trim();
       const priceVal = Number(data?.purchase?.price?.value ?? data?.purchase?.original_offer_price?.value ?? 0);
 
-      // ayixxvun = Senior (S/ 79.90), hm1anfcw = Junior (S/ 49.90)
-      const isSenior = rawOffer === 'ayixxvun' || rawPlanName.includes('senior') || rawOffer.includes('senior') || priceVal >= 60;
+      // zw3o4x98 / ayixxvun = Senior (S/ 79.90), ld5wiuv5 / hm1anfcw = Junior (S/ 49.90)
+      const isSenior = rawOffer === 'zw3o4x98' || rawOffer === 'ayixxvun' || rawPlanName.includes('senior') || rawOffer.includes('senior') || priceVal >= 60;
       const assignedPlan: 'junior' | 'senior' = isSenior ? 'senior' : 'junior';
 
       const rawBuyerName = data?.buyer?.name;
