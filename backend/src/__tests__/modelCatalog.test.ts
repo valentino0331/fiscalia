@@ -2,9 +2,20 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { ModelCatalog, MODEL_REGISTRY } from '../ai/modelCatalog';
 import { AiProviderName } from '../ai/types';
 
-describe('ModelCatalog — Cost-Effective High Quality Strategy (DeepSeek V3 + GPT-4o Mini)', () => {
+describe('ModelCatalog — Claude Haiku 5.5 + GPT-4o Mini', () => {
   beforeEach(() => {
     ModelCatalog.resetOverrides();
+  });
+
+  it('contains valid definition for anthropic/claude-haiku-5.5 as primary OPERATIONAL model via OpenRouter', () => {
+    const haiku = ModelCatalog.getModel('anthropic/claude-haiku-5.5');
+    expect(haiku).toBeDefined();
+    expect(haiku?.provider).toBe('openrouter');
+    expect(haiku?.apiType).toBe('openai-compatible');
+    expect(haiku?.status).toBe('OPERATIONAL');
+    expect(haiku?.priority).toBe(1);
+    expect(haiku?.contextWindow).toBe(1000000);
+    expect(haiku?.maxOutputTokens).toBe(8192);
   });
 
   it('contains valid definition for deepseek/deepseek-chat as primary OPERATIONAL model', () => {
@@ -44,7 +55,7 @@ describe('ModelCatalog — Cost-Effective High Quality Strategy (DeepSeek V3 + G
     }
   });
 
-  it('getCandidatesForTask returns primary deepseek/deepseek-chat, fallback openai/gpt-4o-mini, and tertiary z-ai/glm-5.3-flash via OpenRouter', () => {
+  it('getCandidatesForTask returns primary Claude Haiku 5.5, fallback GPT-4o Mini, and tertiary GLM via OpenRouter', () => {
     const allProviders: Record<AiProviderName, boolean> = {
       gemini: true,
       openrouter: true,
@@ -62,7 +73,7 @@ describe('ModelCatalog — Cost-Effective High Quality Strategy (DeepSeek V3 + G
       const candidates = ModelCatalog.getCandidatesForTask(task, allProviders);
       expect(candidates).toHaveLength(3);
       expect(candidates[0].provider).toBe('openrouter');
-      expect(candidates[0].model).toBe('deepseek/deepseek-chat');
+      expect(candidates[0].model).toBe('anthropic/claude-haiku-5.5');
       expect(candidates[0].temperature).toBe(0.0);
 
       expect(candidates[1].provider).toBe('openrouter');
@@ -89,10 +100,10 @@ describe('ModelCatalog — Cost-Effective High Quality Strategy (DeepSeek V3 + G
 
     let candidates = ModelCatalog.getCandidatesForTask('DOCUMENT_DRAFTING', providers);
     expect(candidates).toHaveLength(3);
-    expect(candidates[0].model).toBe('deepseek/deepseek-chat');
+    expect(candidates[0].model).toBe('anthropic/claude-haiku-5.5');
 
-    // Simular error 429 o fallo en DeepSeek
-    ModelCatalog.markModelStatus('deepseek/deepseek-chat', 'DISABLED', 'Rate Limit 429');
+    // Simular error 429 o fallo en Haiku
+    ModelCatalog.markModelStatus('anthropic/claude-haiku-5.5', 'DISABLED', 'Rate Limit 429');
 
     candidates = ModelCatalog.getCandidatesForTask('DOCUMENT_DRAFTING', providers);
     expect(candidates).toHaveLength(2);

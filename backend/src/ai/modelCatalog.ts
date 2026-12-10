@@ -5,7 +5,7 @@
  * 
  * DIRECTIVA ARQUITECTÓNICA DE ALTA RENTABILIDAD Y CALIDAD JURÍDICA:
  * Proveedor Central: OpenRouter (https://openrouter.ai/api/v1/chat/completions)
- * 1. Candidato Primario: deepseek/deepseek-chat (DeepSeek V3: Razonamiento superior, ~$0.01/consulta)
+ * 1. Candidato Primario: anthropic/claude-haiku-5.5 (Anthropic Haiku vía OpenRouter)
  * 2. Candidato de Respaldo: openai/gpt-4o-mini (Resiliencia y disponibilidad 99.99%, ~$0.007/consulta)
  */
 
@@ -56,6 +56,33 @@ export interface ModelDefinition {
  * Catálogo Canónico y Centralizado de Modelos de Inteligencia Artificial
  */
 export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
+  'anthropic/claude-haiku-5.5': {
+    id: 'anthropic/claude-haiku-5.5',
+    provider: 'openrouter',
+    apiType: 'openai-compatible',
+    displayName: 'Anthropic Claude Haiku 5.5 (OpenRouter - Primario)',
+    supportedTasks: [
+      'EXPEDIENTE_ANALYSIS',
+      'DOCUMENT_DRAFTING',
+      'LEGAL_CONSULTATION',
+      'QUICK_ANSWER',
+    ],
+    capabilities: {
+      text: true,
+      image: false,
+      pdfDocument: false,
+      audio: false,
+      streaming: true,
+    },
+    contextWindow: 1000000,
+    maxOutputTokens: 8192,
+    status: 'OPERATIONAL',
+    priority: 1,
+    defaultTemperature: 0.0,
+    timeoutMs: 90000,
+    maxRetries: 1,
+  },
+
   // ── ANTHROPIC CLAUDE SONNET 5.5 VIA OPENROUTER (ÚNICO MODELO GENERATIVO CANÓNICO) ──
   'anthropic/claude-sonnet-5.5': {
     id: 'anthropic/claude-sonnet-5.5',
@@ -376,7 +403,7 @@ export class ModelCatalog {
   /**
    * Obtiene los candidatos operacionales y clasificados por prioridad para una tarea dada.
    * Por directiva de arquitectura:
-   * 1. Candidato Primario: DeepSeek V3 (configurable vía OPENROUTER_PRIMARY_MODEL)
+   * 1. Candidato Primario: Claude Haiku 5.5 (configurable vía OPENROUTER_PRIMARY_MODEL)
    * 2. Candidato de Respaldo: OpenAI GPT-5 Mini (400k contexto) / GPT-4o Mini (configurable vía OPENROUTER_FALLBACK_MODEL)
    */
   public static getCandidatesForTask(
@@ -395,7 +422,7 @@ export class ModelCatalog {
     // anthropic/claude-sonnet-5.5) se respeta aunque no esté en el registro o figure desactivado por
     // coste; solo se descarta si un fallo en vivo (HTTP 404, etc.) lo marcó como no disponible.
     const chain: { envValue: string | undefined; defaultId: string }[] = [
-      { envValue: process.env.OPENROUTER_PRIMARY_MODEL, defaultId: 'deepseek/deepseek-chat' },
+      { envValue: process.env.OPENROUTER_PRIMARY_MODEL, defaultId: 'anthropic/claude-haiku-5.5' },
       { envValue: process.env.OPENROUTER_FALLBACK_MODEL, defaultId: 'openai/gpt-4o-mini' },
       { envValue: process.env.OPENROUTER_TERTIARY_MODEL, defaultId: 'z-ai/glm-5.3-flash' },
     ];

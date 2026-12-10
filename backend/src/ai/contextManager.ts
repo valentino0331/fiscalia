@@ -1,7 +1,7 @@
 /**
  * Intelligent Context Manager & Dynamic Token Budgeter — HARDMAN
  * 
- * Gestiona de forma determinista la ventana de contexto de los modelos LLM (DeepSeek, GPT-5 Mini, GPT-4o Mini):
+ * Gestiona de forma determinista la ventana de contexto de los modelos LLM (Claude Haiku, GPT-5 Mini, GPT-4o Mini):
  * 1. Estimación precisa de tokens previa al despacho hacia OpenRouter.
  * 2. Cálculo dinámico de `max_tokens` para garantizar matemáticamente:
  *    input_tokens + max_tokens <= context_window - safety_margin
@@ -93,7 +93,7 @@ export class ContextManager {
     requestedMaxTokens?: number
   ): TokenBudgetResult {
     const modelDef = ModelCatalog.getModel(modelId);
-    // Límites por defecto basados en catálogo (163k para DeepSeek, 400k para GPT-5 Mini, 128k para GPT-4o Mini)
+    // Los límites de contexto y salida se obtienen del catálogo del modelo seleccionado.
     const contextWindow = modelDef?.contextWindow || 128000;
     const modelMaxOutput = modelDef?.maxOutputTokens || this.DEFAULT_OUTPUT_TOKENS;
     const desiredOutput = Math.min(requestedMaxTokens || modelMaxOutput, modelMaxOutput);

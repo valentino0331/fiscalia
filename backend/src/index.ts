@@ -234,7 +234,8 @@ initNewTables()
 const server = app.listen(PORT, () => {
   console.log(`Servidor corriendo en puerto ${PORT}`);
   const orK = Boolean(process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_KEY);
-  console.log(`[AI Engine] Motor Generativo Calidad/Precio: OpenRouter (Primario: deepseek/deepseek-chat, Fallback: openai/gpt-4o-mini) | Configurado=${orK}`);
+  const primaryModel = (process.env.OPENROUTER_PRIMARY_MODEL || 'anthropic/claude-haiku-5.5').trim();
+  console.log(`[AI Engine] Motor Generativo Calidad/Precio: OpenRouter (Primario: ${primaryModel}, Fallback: openai/gpt-4o-mini) | Configurado=${orK}`);
   startKeepAlive();
 });
 

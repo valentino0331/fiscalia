@@ -213,7 +213,7 @@ Genera una respuesta en formato JSON estrictamente válido con los siguientes ca
           const aiResult = await ProviderAdapter.executeCandidate(
             {
               provider: 'openrouter',
-              model: (process.env.OPENROUTER_PRIMARY_MODEL || 'deepseek/deepseek-chat').trim(),
+              model: (process.env.OPENROUTER_PRIMARY_MODEL || 'anthropic/claude-haiku-5.5').trim(),
               maxTokens: 4096,
               temperature: 0.0,
               timeoutMs: 60000,

@@ -24,7 +24,7 @@ import { validateLegalCitations } from '../ai/legalCitationValidator';
 import { SYSTEM_PROMPTS } from '../prompts/agents';
 import { AiProviderName } from '../ai/types';
 
-describe('PRUEBAS OBLIGATORIAS — Claude Sonnet 5.5 Single Generative Model & System Audit', () => {
+describe('PRUEBAS OBLIGATORIAS — Claude Haiku 5.5 Single Generative Model & System Audit', () => {
   beforeEach(() => {
     CircuitBreaker.resetCircuit();
     ModelCatalog.resetOverrides();
@@ -51,7 +51,7 @@ describe('PRUEBAS OBLIGATORIAS — Claude Sonnet 5.5 Single Generative Model & S
     }
   });
 
-  it('2. ModelCatalog routes all legal tasks to deepseek/deepseek-chat (Primary), openai/gpt-4o-mini (Fallback), and z-ai/glm-5.3-flash (Tertiary) via OpenRouter', () => {
+  it('2. ModelCatalog routes all legal tasks to Claude Haiku 5.5 (Primary), GPT-4o Mini (Fallback), and GLM (Tertiary) via OpenRouter', () => {
     const configuredProviders: Record<AiProviderName, boolean> = {
       openrouter: true,
       gemini: false,
@@ -68,7 +68,7 @@ describe('PRUEBAS OBLIGATORIAS — Claude Sonnet 5.5 Single Generative Model & S
       const candidates = ModelCatalog.getCandidatesForTask(task, configuredProviders);
       expect(candidates).toHaveLength(3);
       expect(candidates[0].provider).toBe('openrouter');
-      expect(candidates[0].model).toBe('deepseek/deepseek-chat');
+      expect(candidates[0].model).toBe('anthropic/claude-haiku-5.5');
       expect(candidates[0].temperature).toBe(0.0);
 
       expect(candidates[1].provider).toBe('openrouter');

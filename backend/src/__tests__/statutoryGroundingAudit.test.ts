@@ -103,7 +103,7 @@ describe('ModelCatalog: modelo configurado por entorno', () => {
     delete process.env.OPENROUTER_FALLBACK_MODEL;
     delete process.env.OPENROUTER_TERTIARY_MODEL;
     const c = ModelCatalog.getCandidatesForTask('LEGAL_CONSULTATION', providers);
-    expect(c.map((x) => x.model)).toEqual(['deepseek/deepseek-chat', 'openai/gpt-4o-mini', 'z-ai/glm-5.3-flash']);
+    expect(c.map((x) => x.model)).toEqual(['anthropic/claude-haiku-5.5', 'openai/gpt-4o-mini', 'z-ai/glm-5.3-flash']);
   });
 });
 

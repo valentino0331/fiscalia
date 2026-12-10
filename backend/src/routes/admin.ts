@@ -574,7 +574,7 @@ adminRouter.get('/test-ai', requireAuth, requireAdmin, async (req: any, res) => 
       result.openrouter.keyStatus = orAuthRes.status;
       result.openrouter.authData = await orAuthRes.json().catch(() => ({}));
 
-      const testModel = (process.env.OPENROUTER_PRIMARY_MODEL || 'deepseek/deepseek-chat').trim();
+      const testModel = (process.env.OPENROUTER_PRIMARY_MODEL || 'anthropic/claude-haiku-5.5').trim();
       const testSonnet = await ProviderAdapter.executeCandidate(
         {
           provider: 'openrouter',
@@ -602,7 +602,7 @@ adminRouter.post('/simulate-chat', requireAuth, requireAdmin, async (req: any, r
   const log: string[] = [];
   const add = (msg: string) => log.push(`[+${Date.now() - t0}ms] ${msg}`);
 
-  const simModel = (process.env.OPENROUTER_PRIMARY_MODEL || 'deepseek/deepseek-chat').trim();
+  const simModel = (process.env.OPENROUTER_PRIMARY_MODEL || 'anthropic/claude-haiku-5.5').trim();
   add(`Start simulation with ${simModel} via OpenRouter`);
   const openrouterKey = process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_KEY;
   add(`openrouterKey present: ${Boolean(openrouterKey)}`);

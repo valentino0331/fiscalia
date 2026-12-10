@@ -59,11 +59,9 @@ USUARIO (Frontend)
 Punto de entrada único para el procesamiento de consultas jurídicas y generación documental. Coordina secuencialmente la memoria, la búsqueda documental, el enrutamiento a proveedores, la validación posterior a la inferencia y el registro de telemetría.
 
 ### 3.2 Model Router (`src/ai/modelRouter.ts`)
-Selecciona el modelo óptimo según el tipo de tarea:
-- **`LEGAL_CONSULTATION`:** `deepseek/deepseek-chat` (Alta fidelidad dogmática en castellano, bajo costo).
-- **`EXPEDIENTE_ANALYSIS`:** `google/gemini-2.5-flash` (Ventana de 1M tokens para expedientes judiciales de cientos de fojas).
-- **`DOCUMENT_DRAFTING`:** `google/gemini-2.5-flash` / `anthropic/claude-3.5-sonnet` (Densidad y formato procesal formal).
-- **`QUICK_ANSWER`:** `llama-3.3-70b-versatile` en Groq (Latencia ultrabaja < 300ms).
+Clasifica el tipo de consulta y obtiene la cadena de candidatos de OpenRouter:
+- **Modelo primario vía OpenRouter:** `anthropic/claude-haiku-5.5` (configurable con `OPENROUTER_PRIMARY_MODEL`).
+- **Fallbacks:** `openai/gpt-4o-mini` y `z-ai/glm-5.3-flash` (configurables con `OPENROUTER_FALLBACK_MODEL` y `OPENROUTER_TERTIARY_MODEL`).
 
 Gestiona la cascada de fallbacks de forma transparente registrando:
 - `requestedModel` vs `actualModel`

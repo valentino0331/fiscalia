@@ -5,7 +5,7 @@
  * 
  * Restricciones no negociables:
  * 1. Proveedor exclusivo: OpenRouter (https://openrouter.ai/api/v1/chat/completions).
- * 2. Modelos canónicos autorizados: DeepSeek V3 (primario) y GPT-5 Mini / GPT-4o Mini (respaldo de gran contexto).
+ * 2. Modelos canónicos autorizados: Claude Haiku 5.5 (primario) y GPT-5 Mini / GPT-4o Mini (respaldo).
  * 3. Prohibido ejecutar llamadas directas a Anthropic SDK, Gemini Direct, Groq, DeepSeek u OpenAI.
  * 4. Control centralizado de timeouts, cancelación por AbortSignal, SSE streaming, detección de respuestas vacías y correlation IDs.
  * 5. Presupuesto dinámico de contexto (ContextManager) para garantizar que jamás ocurra HTTP 400 por desbordamiento de tokens.
@@ -33,10 +33,10 @@ export class ProviderExecutionError extends Error {
 
 export class ProviderAdapter {
   private static readonly AUTHORIZED_PROVIDER: AiProviderName = 'openrouter';
-  private static readonly CANONICAL_MODEL = 'deepseek/deepseek-chat';
+  private static readonly CANONICAL_MODEL = 'anthropic/claude-haiku-5.5';
 
   /**
-   * Ejecuta la llamada generativa unificada a través de OpenRouter (DeepSeek V3 / GPT-5 Mini / GPT-4o Mini)
+   * Ejecuta la llamada generativa unificada a través de OpenRouter (Claude Haiku 5.5 / GPT-5 Mini / GPT-4o Mini)
    * con presupuesto dinámico de contexto que previene desbordamiento HTTP 400.
    */
   public static async executeCandidate(
