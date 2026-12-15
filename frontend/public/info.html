@@ -1310,18 +1310,17 @@
     .ai-time { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--mu2); }
     .ai-time svg { width: 12px; height: 12px; }
 
-    /* Iconos dentro de la respuesta */
-    .doc-sec { display: flex; align-items: center; gap: 7px; }
-    .doc-sec::before {
-      content: "§"; display: grid; place-items: center; width: 18px; height: 18px; flex-shrink: 0;
-      border-radius: 5px; background: rgba(184, 146, 63, 0.16); color: var(--gold-deep);
-      font-size: 11px; font-weight: 700; letter-spacing: 0;
+    /* Iconos limpios dentro de la respuesta (sin § ni estrellas genéricas) */
+    .doc-sec {
+      border-left: 2.5px solid var(--gold);
+      padding-left: 9px;
+      line-height: 1.3;
     }
     .res-kick { display: flex; align-items: center; gap: 7px; }
     .res-kick::before {
       content: ""; width: 15px; height: 15px; flex-shrink: 0; background: var(--gold-deep);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3L22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3L22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E") center / contain no-repeat;
     }
     .lv { display: inline-flex; align-items: center; gap: 4px; }
     .lv::before {
@@ -3447,10 +3446,10 @@
     /* ================= HERO AUTO-PROMPT COMPOSER ================= */
     const HERO_EXAMPLES = [
       { agent: 'diego', label: 'Diego · Civil', demoIdx: 0, text: 'Redáctame la contestación de esta demanda de obligación de dar suma de dinero y deduce excepción.' },
-      { agent: 'sebastian', label: 'Sebastián · Penal', demoIdx: 1, text: 'Pide el sobreseimiento de mi patrocinado: no hay elementos de convicción suficientes en la carpeta.' },
-      { agent: 'valentina', label: 'Valentina · Laboral', demoIdx: 2, text: 'Redacta demanda laboral por despido arbitrario: trabajó 5 años con sueldo de S/ 1,800.' },
+      { agent: 'sebastian', label: 'Sebastián · Penal', demoIdx: 1, text: 'Ármame la teoría del caso y el pliego de contrainterrogatorio con las contradicciones de esta carpeta.' },
+      { agent: 'valentina', label: 'Valentina · Laboral', demoIdx: 2, text: 'Calcula la liquidación completa D.L. 728 (CTS, gratificaciones, vacaciones e indemnización): 5 años, S/ 2,400.' },
       { agent: 'fernanda', label: 'Fernanda · Tributario', demoIdx: 4, text: 'Impugna esta Resolución de Multa de SUNAT de 1 UIT invocando la gradualidad no aplicada.' },
-      { agent: 'adriana', label: 'Adriana · Corporativo', demoIdx: 6, text: 'Revisa este contrato de arrendamiento como arrendador e incluye cláusula de allanamiento futuro.' }
+      { agent: 'adriana', label: 'Adriana · Corporativo', demoIdx: 6, text: 'Audita este contrato de arrendamiento como arrendador e incluye cláusula de allanamiento futuro.' }
     ];
 
     const hImg = $('#heroAgentImg');
@@ -3479,21 +3478,27 @@
     }
     heroComposerLoop();
 
-    /* ================= 10 DEMOS REALES (8 ESPECIALISTAS + ESCÁNER) ================= */
+    /* ================= 10 DEMOS REALES DIVERSIFICADAS (8 ESPECIALISTAS + ESCÁNER) ================= */
     const A = (n) => `/info/assets/agents/${n}.jpg`;
     const ico = {
-      word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l1.5 5L12 14l1.5 4L15 13"/></svg>',
-      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>',
-      cal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
+      word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l1.5 5L12 14l1.5 4L15 13"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+      cal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+      calSm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+      table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>',
+      mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></svg>',
+      diff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+      list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+      brief: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>'
     };
     const clip = (name, meta, w) => `<span class="clip"><i class="${w ? 'w' : ''}">${w ? 'DOCX' : 'PDF'}</i>${name} <span>${meta}</span></span>`;
     const docHeader = (file) => `<div class="doc-bar"><span class="w-tag">${ico.word.replace('<svg', '<svg width="14" height="14"')} ${file}</span><span>Formato A4 editable</span></div>`;
 
     const MODS = [
       {
-        n: 'Contestación de demanda', spec: 'Diego · Civil',
+        n: 'Contestación y excepción', spec: 'Diego · Civil',
         d: 'Absuelve cada hecho, deduce excepciones procesales (art. 446 CPC) y arma el escrito completo en Word.',
-        t: 'Contestación de demanda civil', s: 'Diego · Civil · Escrito completo en Word',
+        t: 'Contestación de demanda civil', s: 'Diego · Civil · Escrito judicial A4',
         a: 'diego', who: 'Diego', role: 'Especialista en Derecho Civil y Procesal Civil',
         f: clip('Demanda_ODSD_Exp_04112-2026.pdf', '42 folios'),
         p: 'Contesta esta demanda de obligación de dar suma de dinero negando el saldo reclamado y deduce excepción.',
@@ -3509,71 +3514,65 @@
           <div class="doc-sec rv">III. FUNDAMENTOS DE DERECHO Y MEDIOS PROBATORIOS</div>
           <p class="doc-p rv">Arts. 442 y 446 del Código Procesal Civil; arts. 1220, 1257 y 1333 del Código Civil. Se ofrecen constancias de transferencia BCP y estado de cuenta conciliado.</p>
         </div>
-        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} CPC y CC vigentes verificados</span></div>`
+        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar escrito (.docx)</span><span class="chip-act">${ico.list} Anexar cuadro de pagos</span></div>`
       },
       {
-        n: 'Sobreseimiento', spec: 'Sebastián · Penal',
-        d: 'Solicita el archivo definitivo invocando las causales del art. 344.2 del NCPP con los folios exactos de la carpeta.',
-        t: 'Solicitud de sobreseimiento', s: 'Sebastián · Penal · Control de acusación (NCPP)',
-        a: 'sebastian', who: 'Sebastián', role: 'Especialista en Derecho Penal y Procesal Penal',
+        n: 'Teoría del caso y audiencia', spec: 'Sebastián · Penal',
+        d: 'Detecta contradicciones en la carpeta fiscal, arma la estrategia de defensa y el pliego de contrainterrogatorio (NCPP).',
+        t: 'Estrategia penal y guion de audiencia', s: 'Sebastián · Penal · Art. 378 NCPP',
+        a: 'sebastian', who: 'Sebastián', role: 'Especialista en Derecho Penal y Litigación Oral',
         f: clip('Carpeta_Fiscal_1873-2026.pdf', '11 folios'),
-        p: 'Pide el sobreseimiento de mi patrocinado Salazar Ruiz en el caso de robo agravado.',
-        th: ['Cruzando elementos de convicción de la carpeta', 'Sustentando causal del art. 344.2 lit. d) NCPP', 'Estructurando escrito para Juzgado de Inv. Preparatoria'],
-        r: `<div class="doc-sheet">
-          ${docHeader('Sobreseimiento_CF_1873-2026.docx')}
-          <div class="doc-meta rv"><b>CARPETA FISCAL: 1873-2026</b><br>SUMILLA: <b>Solicita sobreseimiento total de la causa (Art. 344.2.d NCPP)</b></div>
-          <div class="doc-dest rv">SEÑOR JUEZ DEL SEGUNDO JUZGADO DE INVESTIGACIÓN PREPARATORIA:</div>
-          <div class="doc-sec rv">I. PETITORIO</div>
-          <p class="doc-p rv">Al amparo del <mark>artículo 344 numeral 2 literal d) y art. 345.2 del Nuevo Código Procesal Penal</mark>, solicito se dicte auto de sobreseimiento a favor de Brayan Salazar Ruiz por ausencia de elementos de convicción suficientes para pasar a juicio oral.</p>
-          <div class="doc-sec rv">II. INSUFICIENCIA DE ELEMENTOS DE CONVICCIÓN</div>
-          <p class="doc-p rv">1) El agraviado describió a un sujeto de 1.75 m con barba y polo negro (<span class="fol">Fs. 02</span>), mientras el acta de intervención consigna 1.65 m, sin barba y polo blanco (<span class="fol">Fs. 03</span>). 2) El registro personal dio resultado negativo para especies y armas (<span class="fol">Fs. 04</span>). 3) El reconocimiento en rueda infringió el art. 189 NCPP (<span class="fol">Fs. 05</span>).</p>
-          <div class="doc-sec rv">III. FUNDAMENTACIÓN JURÍDICA</div>
-          <p class="doc-p rv">Arts. II del Título Preliminar, 159, 189, 344.2.d) y 345 del NCPP (D. Leg. 957).</p>
-        </div>
-        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} NCPP verificado en SPIJ</span></div>`
+        p: 'Ármame la teoría del caso y las preguntas cerradas de contrainterrogatorio para audiencia con esta carpeta.',
+        th: ['Cruzando declaraciones y actas policiales', 'Identificando contradicciones materiales en folios', 'Estructurando contrainterrogatorio (art. 378 NCPP)'],
+        r: `<div class="res-card">
+          <div class="res-kick rv">Estrategia de defensa · Carpeta Fiscal 1873-2026</div>
+          <div class="row-kv rv"><span class="k">Tesis defensiva</span><span class="v">Atipicidad subjetiva e insuficiencia probatoria por error de identificación física del imputado.</span><span class="fol">Art. 344.2.d</span></div>
+          <div class="row-kv rv"><span class="k">Contradicción 1</span><span class="v">Agraviado describe sujeto de 1.75 m con barba y polo negro, pero acta policial consigna 1.65 m, sin barba y polo blanco.</span><span class="fol">Fs. 02 vs 03</span></div>
+          <div class="row-kv rv"><span class="k">Contradicción 2</span><span class="v">Registro personal negativo para especies sustraídas y reconocimiento en rueda sin presencia de defensor (art. 189 NCPP).</span><span class="fol">Fs. 04–05</span></div>
+          <div class="alert-box rv"><span>?</span><span><b>Pliego cerrado (Art. 378.6 NCPP):</b> 1) “¿Afirmó usted en su denuncia de fs. 02 que el atacante tenía barba tupida?” · 2) “¿Consta en el acta de intervención de fs. 03, diez minutos después, que mi patrocinado no presentaba vello facial?”</span></div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.mic} Exportar guion de audiencia</span><span class="chip-act">${ico.word} Generar sobreseimiento</span></div>
+        </div>`
       },
       {
-        n: 'Demanda laboral', spec: 'Valentina · Laboral',
-        d: 'Calcula la indemnización exacta del D.S. 003-97-TR y redacta la demanda bajo la Nueva Ley Procesal del Trabajo.',
-        t: 'Demanda por despido arbitrario', s: 'Valentina · Laboral · NLPT Ley 29497',
+        n: 'Liquidación laboral D.L. 728', spec: 'Valentina · Laboral',
+        d: 'Calcula CTS, gratificaciones truncas, vacaciones e indemnización por despido en soles con base legal exacta.',
+        t: 'Cálculo integral de beneficios sociales', s: 'Valentina · Laboral · D.S. 003-97-TR',
         a: 'valentina', who: 'Valentina', role: 'Especialista en Derecho Laboral',
-        p: 'Redacta demanda por despido arbitrario: trabajó 5 años completos, sueldo S/ 1,800, despido verbal el 30/09/2026.',
-        th: ['Calculando tope e indemnización art. 38 LPCL', 'Determinando competencia por cuantía (Ley 29497)', 'Redactando demanda laboral completa'],
-        r: `<div class="doc-sheet">
-          ${docHeader('Demanda_Despido_Arbitrario.docx')}
-          <div class="doc-meta rv"><b>SUMILLA:</b> <b>Demanda de indemnización por despido arbitrario</b></div>
-          <div class="doc-dest rv">SEÑOR JUEZ DEL JUZGADO DE TRABAJO COMPETENTE:</div>
-          <div class="doc-sec rv">I. PETITORIO</div>
-          <p class="doc-p rv">Interpongo demanda contra la empleadora a fin de que cumpla con abonarme la suma de <mark>S/ 13,500.00 (TRECE MIL QUINIENTOS Y 00/100 SOLES)</mark> por indemnización por despido arbitrario, más intereses legales laborales, costas y costos del proceso.</p>
-          <div class="doc-sec rv">II. FUNDAMENTOS DE HECHO Y LIQUIDACIÓN</div>
-          <p class="doc-p rv">Laboré de forma ininterrumpida por 5 años (01/10/2021 al 30/09/2026) percibiendo S/ 1,800.00 mensuales. El 30/09/2026 se me impidió el ingreso sin carta de preaviso (constatación policial adjunta). Liquidación: 1.5 remuneraciones × 5 años = S/ 2,700 × 5 = <b>S/ 13,500.00</b>.</p>
-          <div class="doc-sec rv">III. FUNDAMENTOS DE DERECHO Y VÍA PROCEDIMENTAL</div>
-          <p class="doc-p rv">Arts. 31, 34 y 38 del TUO del D. Leg. 728 (D.S. N° 003-97-TR) y Ley N° 29497 (Nueva Ley Procesal del Trabajo), dentro del plazo de caducidad de 30 días hábiles del art. 36 LPCL.</p>
-        </div>
-        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} D.S. 003-97-TR y Ley 29497 vigentes</span></div>`
+        p: 'Calcula la liquidación completa D.L. 728: ingreso 01/10/2021, despido sin causa 30/09/2026, sueldo S/ 2,400 en planilla.',
+        th: ['Computando récord trunco de 5 años exactos', 'Calculando CTS, gratificaciones + bonif. 9% Ley 30334', 'Aplicando indemnización art. 38 LPCL (1.5 sueldos/año)'],
+        r: `<div class="res-card">
+          <div class="res-kick rv">Hoja de liquidación verificada · Régimen D.L. 728</div>
+          <div class="row-kv rv"><span class="k">Indemnización</span><span class="v">Despido arbitrario: 1.5 × S/ 2,400 × 5 años (tope 12 sueldos)</span><span class="fol">S/ 18,000.00</span></div>
+          <div class="row-kv rv"><span class="k">CTS trunca</span><span class="v">Mayo – Septiembre 2026 (5/12 de remuneración computable S/ 2,800)</span><span class="fol">S/ 1,166.67</span></div>
+          <div class="row-kv rv"><span class="k">Gratif. trunca</span><span class="v">Julio – Septiembre 2026 (3/6) + Bonificación extraordinaria 9% (Ley 30334)</span><span class="fol">S/ 1,308.00</span></div>
+          <div class="row-kv rv"><span class="k">Vacaciones</span><span class="v">Récord trunco proporcional + intereses legales laborales (D. Ley 25920)</span><span class="fol">S/ 1,010.33</span></div>
+          <div class="due-card rv">
+            <div><small>Total líquido exigible por el trabajador</small><b>S/ 21,485.00</b></div>
+            <div style="font-size:11.5px;color:var(--gold-light);font-weight:600">Caduca en 30 días hábiles</div>
+          </div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.table} Exportar cuadro de liquidación</span><span class="chip-act">${ico.word} Convertir en demanda NLPT</span></div>
+        </div>`
       },
       {
-        n: 'Demanda de alimentos', spec: 'Camila · Familia',
-        d: 'Estructura petitorio porcentual, asignación anticipada de alimentos y anexos obligatorios para Juzgado de Paz Letrado.',
-        t: 'Demanda de alimentos', s: 'Camila · Familia · Proceso Único',
+        n: 'Medida cautelar de familia', spec: 'Camila · Familia',
+        d: 'Estructura asignación anticipada de alimentos y oficio inmediato de retención por planilla (art. 675 CPC).',
+        t: 'Cuaderno de asignación anticipada', s: 'Camila · Familia · Medida temporal sobre el fondo',
         a: 'camila', who: 'Camila', role: 'Especialista en Derecho de Familia',
-        p: 'Demanda de alimentos: madre con 2 hijos menores en edad escolar; el demandado gana S/ 3,000 en planilla.',
-        th: ['Evaluando necesidades y capacidad económica (art. 481 CC)', 'Incluyendo asignación anticipada de oficio (art. 675 CPC)', 'Armando petitorio y pliego de anexos'],
+        p: 'Arma solicitud de asignación anticipada de alimentos para 2 hijos menores; el obligado percibe S/ 3,000 en planilla.',
+        th: ['Verificando verosimilitud del vínculo (art. 675 CPC)', 'Sustentando necesidad urgente y Ley N° 31464', 'Redactando oficio de retención al empleador'],
         r: `<div class="doc-sheet">
-          ${docHeader('Demanda_Alimentos_Menores.docx')}
-          <div class="doc-meta rv"><b>SUMILLA:</b> <b>Demanda de pensión de alimentos y asignación anticipada</b></div>
+          ${docHeader('Medida_Asignacion_Anticipada.docx')}
+          <div class="doc-meta rv"><b>CUADERNO: CAUTELAR</b><br>SUMILLA: <b>Solicita asignación anticipada de alimentos y retención en planilla</b></div>
           <div class="doc-dest rv">SEÑOR JUEZ DEL JUZGADO DE PAZ LETRADO DE FAMILIA:</div>
-          <div class="doc-sec rv">I. PETITORIO</div>
-          <p class="doc-p rv">Solicito se fije pensión alimenticia mensual y adelantada equivalente al <mark>40% del total de ingresos, gratificaciones, utilidades y bonificaciones</mark> que percibe el demandado (S/ 3,000.00 mensuales en planilla), a razón de 20% para cada uno de mis dos menores hijos.</p>
-          <div class="doc-sec rv">II. FUNDAMENTOS DE HECHO Y DERECHO</div>
-          <p class="doc-p rv">Se acredita el entroncamiento familiar con las actas de nacimiento y los gastos de alimentación, escolaridad, salud y vivienda, valorizando además el trabajo doméstico no remunerado de la madre conforme al <b>art. 481 del Código Civil</b>, art. 92 del Código de los Niños y Adolescentes y Ley N° 31464.</p>
-          <div class="doc-sec rv">III. OTROSÍ (ASIGNACIÓN ANTICIPADA) Y ANEXOS</div>
-          <p class="doc-p rv">Solicito asignación anticipada y oficio inmediato al empleador (art. 675 CPC). Anexos: 1-A DNI, 1-B Actas de nacimiento RENIEC, 1-C Constancias de estudios y boletas.</p>
+          <div class="doc-sec rv">I. MEDIDA TEMPORAL SOBRE EL FONDO (ART. 675 CPC)</div>
+          <p class="doc-p rv">Solicito se fije asignación anticipada mensual equivalente al <mark>40% de los haberes y todo ingreso</mark> que percibe el obligado (S/ 3,000.00 en planilla), cursándose oficio inmediato a su empleadora bajo responsabilidad (art. 566 CPC).</p>
+          <div class="doc-sec rv">II. VEROSIMILITUD Y PELIGRO EN LA DEMORA</div>
+          <p class="doc-p rv">El entroncamiento indubitable consta en las actas RENIEC adjuntas, resultando impostergable cubrir alimentación, salud y escolaridad conforme al <b>art. 481 del Código Civil</b> y art. 92 del CNA.</p>
         </div>
-        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} Art. 481 CC vigente</span></div>`
+        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar cuaderno cautelar</span><span class="chip-act">${ico.brief} Generar oficio a empleador</span></div>`
       },
       {
-        n: 'Recurso de reclamación', spec: 'Fernanda · Tributario',
+        n: 'Reclamación ante SUNAT', spec: 'Fernanda · Tributario',
         d: 'Impugna Resoluciones de Multa y Órdenes de Pago ante SUNAT aplicando el Código Tributario y gradualidad.',
         t: 'Reclamación tributaria ante SUNAT', s: 'Fernanda · Tributario · Código Tributario',
         a: 'fernanda', who: 'Fernanda', role: 'Especialista en Derecho Tributario',
@@ -3591,32 +3590,32 @@
           <div class="doc-sec rv">III. BASE LEGAL</div>
           <p class="doc-p rv">Arts. 135, 137 y 166 del Código Tributario; Régimen de Gradualidad (R.S. N° 063-2007/SUNAT y R.S. N° 000078-2021/SUNAT) que otorga subsanación voluntaria con rebaja total.</p>
         </div>
-        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} Código Tributario verificado</span></div>`
+        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar recurso (.docx)</span><span class="chip-act">${ico.table} Ver cálculo de gradualidad</span></div>`
       },
       {
-        n: 'Apelación administrativa', spec: 'Marco · Administrativo',
-        d: 'Impugna sanciones municipales, OEFA, INDECOPI o SUTRAN invocando vicios de notificación y debido procedimiento.',
-        t: 'Recurso de apelación administrativa', s: 'Marco · Administrativo · TUO Ley 27444',
+        n: 'Descargos y nulidad PAS', spec: 'Marco · Administrativo',
+        d: 'Audita vicios de notificación, caducidad administrativa y debido procedimiento ante municipalidades, OEFA o INDECOPI.',
+        t: 'Diagnóstico de nulidad en procedimiento sancionador', s: 'Marco · Administrativo · TUO Ley 27444',
         a: 'marco', who: 'Marco', role: 'Especialista en Derecho Administrativo y PAS',
         f: clip('Res_Sancion_Municipal_0842-2026.pdf', '5 páginas'),
-        p: 'Redacta apelación contra esta multa municipal: nunca notificaron válidamente la imputación de cargos.',
-        th: ['Auditando prelación de notificación (art. 20 y 21 LPAG)', 'Fundamentando causal de nulidad (art. 10 num. 1 LPAG)', 'Redactando apelación dentro de los 15 días hábiles'],
-        r: `<div class="doc-sheet">
-          ${docHeader('Apelacion_Sancion_0842-2026.docx')}
-          <div class="doc-meta rv"><b>EXP. PAS: 0842-2026-GFC</b><br>SUMILLA: <b>Interpone recurso de apelación y solicita nulidad de oficio</b></div>
-          <div class="doc-dest rv">SEÑOR GERENTE DE FISCALIZACIÓN Y CONTROL MUNICIPAL:</div>
-          <div class="doc-sec rv">I. PETITORIO</div>
-          <p class="doc-p rv">Al amparo de los <mark>artículos 218 y 220 del TUO de la Ley N° 27444 (D.S. N° 004-2019-JUS)</mark>, interpongo recurso de apelación contra la Resolución de Sanción N° 0842-2026, a fin de que el superior jerárquico declare su nulidad total.</p>
-          <div class="doc-sec rv">II. VULNERACIÓN AL DEBIDO PROCEDIMIENTO SANCIONADOR</div>
-          <p class="doc-p rv">El acta de notificación de imputación de cargos carece de preaviso y de descripción del inmueble exigidos por el <b>artículo 21 numeral 21.5 del TUO de la Ley 27444</b>, impidiendo ejercer el derecho de descargo previsto en el art. 254 num. 4.</p>
-          <div class="doc-sec rv">III. FUNDAMENTOS DE DERECHO</div>
-          <p class="doc-p rv">Causal de nulidad de pleno derecho del art. 10 num. 1 y principio de debido procedimiento del art. 248 num. 2 del TUO de la Ley N° 27444.</p>
-        </div>
-        <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} TUO Ley 27444 vigente</span></div>`
+        p: 'Evalúa esta resolución de multa municipal y dime qué vicios de nulidad o caducidad podemos invocar.',
+        th: ['Auditando prelación de notificación (arts. 20 y 21 LPAG)', 'Verificando plazo de caducidad de 9 meses (art. 259 LPAG)', 'Construyendo matriz de vicios de nulidad'],
+        r: `<div class="res-card">
+          <div class="res-kick rv">Informe de vicios detectados · Exp. PAS 0842-2026-GFC</div>
+          <div class="risk-item rv">
+            <div class="risk-head"><span class="lv a">Nulidad</span><b>Notificación defectuosa de imputación de cargos (Art. 21.5 LPAG)</b></div>
+            <span class="ins-tx">+ El acta bajo puerta carece de aviso previo de segunda visita y características del inmueble, configurando causal de nulidad absoluta (art. 10 num. 1 TUO Ley 27444).</span>
+          </div>
+          <div class="risk-item rv">
+            <div class="risk-head"><span class="lv a">Caducidad</span><b>Exceso del plazo máximo de 9 meses del PAS (Art. 259 LPAG)</b></div>
+            <span class="ins-tx">+ Entre el inicio del PAS (14/01/2026) y la notificación de sanción (28/10/2026) transcurrieron 9 meses y 14 días sin resolución de ampliación motivada: procede archivo de oficio.</span>
+          </div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.word} Generar recurso de apelación</span><span class="chip-act">${ico.brief} Exportar informe legal</span></div>
+        </div>`
       },
       {
-        n: 'Revisión de contrato', spec: 'Adriana · Corporativo',
-        d: 'Audita cláusula por cláusula, clasifica el nivel de riesgo y te entrega la redacción sustitutiva lista en Word.',
+        n: 'Auditoría de contrato', spec: 'Adriana · Corporativo',
+        d: 'Audita cláusula por cláusula, clasifica el nivel de riesgo y te entrega la redacción sustitutiva lista.',
         t: 'Auditoría de contrato de arrendamiento', s: 'Adriana · Corporativo · 14 cláusulas revisadas',
         a: 'adriana', who: 'Adriana', role: 'Especialista en Derecho Corporativo y Contractual',
         f: clip('Contrato_Arrendamiento_Local.docx', '14 cláusulas', 1),
@@ -3637,13 +3636,13 @@
             <div class="risk-head"><span class="lv m">Medio</span><b>Cláusula 9 · Sin penalidad por ocupación indebida</b></div>
             <span class="ins-tx">+ Se fija penalidad moratoria automática de S/ 150.00 por cada día de retraso en la devolución del inmueble (art. 1341 CC).</span>
           </div>
-          <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word con cambios</span><span class="chip-act">${ico.check} Art. 594 CPC verificado</span></div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.diff} Descargar versión con cambios</span><span class="chip-act">${ico.check} Copiar cláusula Ley 30201</span></div>
         </div>`
       },
       {
-        n: 'Contrato minero', spec: 'Rodrigo · Minero',
+        n: 'Due Diligence minero', spec: 'Rodrigo · Minero',
         d: 'Revisa contratos de cesión, opción y regalía minera bajo el TUO de la Ley General de Minería (SUNARP / INGEMMET).',
-        t: 'Revisión de contrato de cesión minera', s: 'Rodrigo · Minero · TUO Ley General de Minería',
+        t: 'Auditoría de contrato de cesión minera', s: 'Rodrigo · Minero · TUO Ley General de Minería',
         a: 'rodrigo', who: 'Rodrigo', role: 'Especialista en Derecho Minero y Recursos Naturales',
         f: clip('Contrato_Cesion_Minera_2026.docx', '18 cláusulas', 1),
         p: 'Revisa este contrato de cesión minera protegiendo al titular de la concesión.',
@@ -3663,7 +3662,7 @@
             <div class="risk-head"><span class="lv m">Medio</span><b>Cláusula 15 · Oponibilidad registral en SUNARP</b></div>
             <span class="ins-tx">+ Obligación de elevar a Escritura Pública e inscribir en el Registro de Derechos Mineros de SUNARP en un plazo máximo de 15 días (arts. 163 y 166 TUO LGM).</span>
           </div>
-          <div class="chips-row rv"><span class="chip-act dk">${ico.word} Descargar en Word</span><span class="chip-act">${ico.check} TUO LGM D.S. 014-92-EM vigente</span></div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.brief} Exportar matriz Due Diligence</span><span class="chip-act">${ico.word} Generar minuta para Notaría</span></div>
         </div>`
       },
       {
@@ -3680,31 +3679,32 @@
           <div class="row-kv rv"><span class="k">Demanda</span><span class="v">S/ 184,350.00 por valorizaciones de obra impagas</span><span class="fol">Fs. 01</span></div>
           <div class="row-kv rv"><span class="k">Reconvención</span><span class="v">S/ 96,000.00 por penalidad moratoria contractual</span><span class="fol">Fs. 111</span></div>
           <div class="row-kv rv"><span class="k">Prueba clave</span><span class="v">Pericia contable judicial sobre valorizaciones y mora</span><span class="fol">Fs. 187</span></div>
-          <div class="alert-box rv"><span>⚠</span><span><b>Lo urgente:</b> La Valorización N° 7 carece de acta de conformidad del supervisor (cláusula sexta). Ofrece correo de recepción tácita antes del cierre probatorio. <span class="fol">Fs. 86</span></span></div>
+          <div class="alert-box rv"><span>!</span><span><b>Lo urgente:</b> La Valorización N° 7 carece de acta de conformidad del supervisor (cláusula sexta). Ofrece correo de recepción tácita antes del cierre probatorio. <span class="fol">Fs. 86</span></span></div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.list} Exportar cronología con folios</span><span class="chip-act">${ico.brief} Armar alegatos finales</span></div>
         </div>`
       },
       {
-        n: 'Notificación', spec: 'Escáner SINOE',
-        d: 'Sube una cédula SINOE o resolución y obtén al instante qué ordena, la fecha límite fatal y qué escrito presentar.',
+        n: 'Escáner de notificación', spec: 'Escáner SINOE',
+        d: 'Sube una cédula SINOE o resolución y obtén al instante qué ordena, la fecha límite fatal y qué presentar.',
         t: 'Escáner de notificaciones judiciales', s: 'Cédula SINOE · Exp. 05127-2026',
         a: 'symbol', who: 'Escáner de Notificaciones', role: 'Cómputo de plazos hábiles y alertas procesales',
         f: clip('Cedula_SINOE_0098412-2026.pdf', '1 página'),
-        p: 'Analiza esta cédula electrónica, calcula la fecha límite y dime qué debo subsanar.',
+        p: 'Analiza esta cédula electrónica, calcula la fecha límite y dime qué debo cumplir.',
         th: ['Extrayendo resolución y fecha de casilla SINOE', 'Contando plazo legal en días hábiles'],
         r: `<div class="res-card">
-          <div class="urg-bar rv"><span class="res-kick" style="margin:0">Resolución N° 01 · Declara inadmisible</span><span class="badge-urg">PLAZO FATAL</span></div>
-          <div style="font-size:17px;font-weight:500;margin-bottom:4px" class="rv">Tienes 3 días hábiles para subsanar la demanda.</div>
+          <div class="urg-bar rv"><span class="res-kick" style="margin:0">Resolución N° 01 · Requiere subsanación</span><span class="badge-urg">PLAZO FATAL</span></div>
+          <div style="font-size:17px;font-weight:500;margin-bottom:4px" class="rv">Tienes 3 días hábiles para cumplir el mandato judicial.</div>
           <div class="due-card rv">
             <div><small>Vencimiento exacto</small><b>Viernes 18/12/2026</b></div>
             <div style="color:var(--gold-light)">${ico.cal}</div>
           </div>
-          <div class="row-kv rv"><span class="k">Apercibimiento</span><span class="v">Rechazo de la demanda y archivo definitivo del expediente (art. 426 CPC).</span><span></span></div>
+          <div class="row-kv rv"><span class="k">Apercibimiento</span><span class="v">Rechazo liminar y archivo definitivo del expediente (art. 426 CPC).</span><span></span></div>
           <ul class="todo-list rv">
             <li>Adjuntar arancel judicial por ofrecimiento de pruebas</li>
             <li>Precisar liquidación de intereses legales en el petitorio</li>
             <li>Anexar copia legible de la Factura F001-004512</li>
           </ul>
-          <div class="chips-row rv"><span class="chip-act dk">${ico.word} Redactar escrito de subsanación</span></div>
+          <div class="chips-row rv"><span class="chip-act dk">${ico.calSm} Agendar plazo fatal</span><span class="chip-act">${ico.word} Generar escrito de subsanación</span></div>
         </div>`
       }
     ];
@@ -3726,7 +3726,8 @@
 
     const SV = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const SI = {
-      spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>',
+      spark: SV('<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>'),
+      book: SV('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
       search: SV('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.3 16.3 1.7 1.7"/>'),
       shield: SV('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
       scale: SV('<path d="M12 3v18"/><path d="M7 21h10"/><path d="M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0z"/><path d="m18 7-3 7a3 3 0 0 0 6 0z"/>'),
@@ -3815,7 +3816,7 @@
 
       const avSrc = m.a === 'symbol' ? '/info/assets/logo-symbol-gold.png' : A(m.a);
       const r = document.createElement('div'); r.className = 'msg ai-reply';
-      r.innerHTML = `<div class="ai-reply-head"><img src="${avSrc}" alt="${m.who}" class="${m.a === 'symbol' ? 'is-symbol' : ''}"><div class="who2"><b>${m.who}</b><span>${m.spec}</span></div><div class="ai-badges"><span class="ai-badge">${SI.shield} Citas verificadas</span><span class="ai-badge gold">${SI.spark} Hardman IA</span></div></div>`
+      r.innerHTML = `<div class="ai-reply-head"><img src="${avSrc}" alt="${m.who}" class="${m.a === 'symbol' ? 'is-symbol' : ''}"><div class="who2"><b>${m.who}</b><span>${m.spec}</span></div><div class="ai-badges"><span class="ai-badge">${SI.shield} SPIJ verificado</span><span class="ai-badge gold">${SI.book} Hardman</span></div></div>`
         + `<div class="ai-reply-body">${m.r}</div>`
         + `<div class="ai-reply-foot rv"><button type="button" class="ai-act" data-act="copy" aria-label="Copiar respuesta" title="Copiar respuesta">${SI.copy}</button><button type="button" class="ai-act" data-act="like" aria-label="Buena respuesta" title="Útil">${SI.thumb}</button><button type="button" class="ai-act" data-act="regen" aria-label="Regenerar" title="Repetir demostración">${SI.refresh}</button><span class="ai-time">${SI.clock} Respondió en ${secs} s</span></div>`;
       body.appendChild(r);
