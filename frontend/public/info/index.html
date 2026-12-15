@@ -1230,6 +1230,117 @@
     .chip-act.dk { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
     .chip-act svg { width: 13px; height: 13px; }
 
+    /* ================= AI RESPONSE UX (Razonamiento con iconos + respuesta firmada) ================= */
+    .ai-steps {
+      align-self: stretch; background: #FFFFFF; border: 1px solid var(--line);
+      border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 22px -16px rgba(16, 26, 46, 0.28);
+    }
+    .ai-steps-head { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--mu); }
+    .ai-steps-head b { color: var(--ink); font-weight: 600; }
+    .ai-orb {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--wine) 0%, #1F3157 100%); color: var(--gold-light);
+    }
+    .ai-orb svg { width: 14px; height: 14px; }
+    .ai-steps.working .ai-orb { animation: orbPulse 1.6s ease-in-out infinite; }
+    .ai-steps.finished .ai-orb { background: var(--ok-bg); color: var(--ok); }
+    @keyframes orbPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(184, 146, 63, 0.45); } 50% { box-shadow: 0 0 0 7px rgba(184, 146, 63, 0); } }
+    .ai-dots { display: inline-flex; gap: 3px; margin-left: 2px; }
+    .ai-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); animation: dotB 1s infinite; }
+    .ai-dots i:nth-child(2) { animation-delay: 0.15s; }
+    .ai-dots i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes dotB { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+    .ai-steps.finished .ai-dots { display: none; }
+
+    .ai-step-list {
+      list-style: none; margin: 11px 0 0 12px; padding: 0 0 0 14px;
+      border-left: 1.5px dashed rgba(16, 26, 46, 0.18); display: flex; flex-direction: column; gap: 8px;
+    }
+    .ai-step {
+      display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--mu);
+      opacity: 0; transform: translateX(-5px); transition: opacity 0.3s, transform 0.3s, color 0.3s;
+    }
+    .ai-step.in { opacity: 1; transform: none; }
+    .ai-step.run { color: var(--ink); }
+    .ai-step b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .st-ico {
+      width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; flex-shrink: 0;
+      background: var(--bg-soft); color: var(--wine); border: 1px solid var(--line); transition: all 0.3s;
+    }
+    .st-ico svg { width: 13px; height: 13px; }
+    .ai-step.run .st-ico { background: rgba(184, 146, 63, 0.14); color: var(--gold-deep); border-color: rgba(184, 146, 63, 0.38); }
+    .st-tx { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .st-state { margin-left: auto; width: 18px; height: 18px; display: grid; place-items: center; flex-shrink: 0; }
+    .st-state .sp {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(28, 39, 56, 0.2); border-top-color: var(--gold-deep);
+      animation: spin 0.8s linear infinite;
+    }
+    .ai-step.done .st-state {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--ok); color: #FFFFFF;
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .st-state svg { width: 11px; height: 11px; }
+    @keyframes popIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .ai-reply { align-self: stretch; display: flex; flex-direction: column; gap: 10px; }
+    .ai-reply-head { display: flex; align-items: center; gap: 10px; }
+    .ai-reply-head img {
+      width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 1.5px solid rgba(184, 146, 63, 0.6);
+    }
+    .ai-reply-head img.is-symbol { padding: 5px; background: var(--ink); object-fit: contain; }
+    .ai-reply-head .who2 b { display: block; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .ai-reply-head .who2 span { font-size: 11px; color: var(--mu); }
+    .ai-badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+      background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(34, 99, 71, 0.22);
+    }
+    .ai-badge.gold { background: rgba(184, 146, 63, 0.12); color: var(--gold-deep); border-color: rgba(184, 146, 63, 0.32); }
+    .ai-badge svg { width: 11px; height: 11px; }
+    .ai-reply-foot { display: flex; align-items: center; gap: 2px; }
+    .ai-act {
+      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+      color: var(--mu); background: transparent; border: 1px solid transparent; cursor: pointer; transition: all 0.2s;
+    }
+    .ai-act:hover { background: #FFFFFF; border-color: var(--line); color: var(--ink); }
+    .ai-act svg { width: 14px; height: 14px; }
+    .ai-time { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--mu2); }
+    .ai-time svg { width: 12px; height: 12px; }
+
+    /* Iconos dentro de la respuesta */
+    .doc-sec { display: flex; align-items: center; gap: 7px; }
+    .doc-sec::before {
+      content: "§"; display: grid; place-items: center; width: 18px; height: 18px; flex-shrink: 0;
+      border-radius: 5px; background: rgba(184, 146, 63, 0.16); color: var(--gold-deep);
+      font-size: 11px; font-weight: 700; letter-spacing: 0;
+    }
+    .res-kick { display: flex; align-items: center; gap: 7px; }
+    .res-kick::before {
+      content: ""; width: 15px; height: 15px; flex-shrink: 0; background: var(--gold-deep);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .lv { display: inline-flex; align-items: center; gap: 4px; }
+    .lv::before {
+      content: ""; width: 9px; height: 9px; background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .lv.a::before {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L23 21H1z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L23 21H1z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .ins-tx { border-left: 3px solid var(--ok); }
+    .alert-box > span:first-child {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+      background: var(--gold); color: #FFFFFF; font-size: 11px; font-weight: 700;
+    }
+    .chip-act { transition: transform 0.2s, box-shadow 0.2s; }
+    .chip-act.dk { box-shadow: 0 8px 18px -10px rgba(11, 13, 18, 0.6); }
+
     /* ================= 3.6 RAMAS DEL DERECHO ================= */
     .ramas { display: flex; gap: 14px; height: 540px; }
     .rama {
@@ -2180,6 +2291,8 @@
       .gar-box { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 30px 22px; gap: 20px; }
       .seal-row { grid-template-columns: 56px 1fr; gap: 16px; }
       .seal-circle { width: 54px; height: 54px; font-size: 9px; }
+      .ai-badge.gold { display: none; }
+      .ai-time { font-size: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3611,6 +3724,29 @@
     const sleep = (ms, t) => new Promise((res, rej) => setTimeout(() => (t === token ? res() : rej('cancel')), ms * SP));
     const smoothDown = () => { const target = body.scrollHeight - body.clientHeight; if (target > body.scrollTop) body.scrollTo({ top: target, behavior: 'smooth' }); };
 
+    const SV = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const SI = {
+      spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>',
+      search: SV('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.3 16.3 1.7 1.7"/>'),
+      shield: SV('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
+      scale: SV('<path d="M12 3v18"/><path d="M7 21h10"/><path d="M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0z"/><path d="m18 7-3 7a3 3 0 0 0 6 0z"/>'),
+      pen: SV('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+      calc: SV('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>'),
+      check: SV('<path d="M20 6 9 17l-5-5"/>', 3),
+      copy: SV('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+      thumb: SV('<path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7V10l4.3-7.6A1.7 1.7 0 0 1 15 5.9z"/>'),
+      refresh: SV('<path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/>'),
+      clock: SV('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>')
+    };
+    const pickIco = (s) => {
+      if (/verific|spij|sustent|contrast|cruz|valid/i.test(s)) return SI.shield;
+      if (/redact|estructur|arm|elabor|propon|prepar|gener/i.test(s)) return SI.pen;
+      if (/calcul|liquid|monto|plazo|cómput/i.test(s)) return SI.calc;
+      if (/norma|artículo|ley|código|pleno|casaci/i.test(s)) return SI.scale;
+      if (/analiz|leyend|lee|extra|revis|audit|identific|escane|detect/i.test(s)) return SI.search;
+      return SI.spark;
+    };
+
     async function typeIn(text, t, pre = '') {
       inp.classList.remove('ph'); inp.innerHTML = pre + '<span class="caret"></span>';
       let s = '';
@@ -3632,30 +3768,63 @@
       body.appendChild(me); inp.className = 'tx ph'; inp.textContent = 'Escribe tu instrucción jurídica…'; send.classList.remove('go');
       requestAnimationFrame(() => me.classList.add('in')); await sleep(420, t);
 
-      const th = document.createElement('div'); th.className = 'msg think'; body.appendChild(th);
+      const tStart = performance.now();
+      const isScanner = m.who.startsWith('Escáner');
+      const th = document.createElement('div'); th.className = 'msg ai-steps working';
+      th.innerHTML = `<div class="ai-steps-head"><span class="ai-orb">${SI.spark}</span><span class="ai-st-label"><b>${m.who}</b> ${isScanner ? 'está analizando el documento' : 'está trabajando en tu caso'}</span><span class="ai-dots"><i></i><i></i><i></i></span></div><ul class="ai-step-list"></ul>`;
+      body.appendChild(th);
       requestAnimationFrame(() => th.classList.add('in'));
+      const list = th.querySelector('.ai-step-list');
+      const addStep = (html, ico) => {
+        const li = document.createElement('li'); li.className = 'ai-step run';
+        li.innerHTML = `<span class="st-ico">${ico}</span><span class="st-tx">${html}</span><span class="st-state"><span class="sp"></span></span>`;
+        list.appendChild(li); requestAnimationFrame(() => li.classList.add('in')); smoothDown();
+        return li;
+      };
+      const finishStep = (li) => { li.classList.remove('run'); li.classList.add('done'); li.querySelector('.st-state').innerHTML = SI.check; };
+      let nSteps = 0;
 
       if (m.count) {
         const ms = m.count.ms || 2000;
-        th.innerHTML = `<span class="sp"></span><span>${m.count.label} <b>1</b> de ${m.count.to}</span><span class="pg"><i></i></span>`;
-        const numB = th.querySelector('b'), bar = th.querySelector('.pg i');
+        const li = addStep(`${m.count.label} <b>1</b> de ${m.count.to}<span class="pg"><i></i></span>`, SI.search);
+        const numB = li.querySelector('b'), bar = li.querySelector('.pg i');
         bar.style.transitionDuration = (ms * SP) + 'ms'; requestAnimationFrame(() => { bar.style.width = '100%'; });
         const t0 = performance.now();
         await new Promise((res, rej) => {
           const st = () => { if (t !== token) return rej('cancel'); const p = Math.min(1, (performance.now() - t0) / (ms * SP)); numB.textContent = String(Math.max(1, Math.round(p * m.count.to))); if (p < 1) requestAnimationFrame(st); else res(); };
           st();
         });
-        await sleep(220, t);
+        finishStep(li); nSteps++;
+        const li2 = addStep('Contrastando con normativa vigente', SI.shield);
+        await sleep(560, t); finishStep(li2); nSteps++;
+        const li3 = addStep('Estructurando la respuesta', SI.pen);
+        await sleep(520, t); finishStep(li3); nSteps++;
       } else {
         for (const stepText of (m.th || ['Procesando'])) {
-          const prefix = m.who.startsWith('Escáner') ? '' : `<b>${m.who}</b> · `;
-          th.innerHTML = `<span class="sp"></span><span>${prefix}${stepText}…</span>`;
+          const li = addStep(stepText, pickIco(stepText));
           await sleep(860, t);
+          finishStep(li); nSteps++;
         }
       }
-      th.remove();
 
-      const r = document.createElement('div'); r.className = 'msg'; r.innerHTML = m.r; body.appendChild(r);
+      const secs = ((performance.now() - tStart) / 1000).toFixed(1);
+      th.classList.remove('working'); th.classList.add('finished');
+      th.querySelector('.ai-orb').innerHTML = SI.check;
+      th.querySelector('.ai-st-label').innerHTML = `Razonó en <b>${nSteps} pasos</b> · ${secs} s`;
+      await sleep(260, t);
+
+      const avSrc = m.a === 'symbol' ? '/info/assets/logo-symbol-gold.png' : A(m.a);
+      const r = document.createElement('div'); r.className = 'msg ai-reply';
+      r.innerHTML = `<div class="ai-reply-head"><img src="${avSrc}" alt="${m.who}" class="${m.a === 'symbol' ? 'is-symbol' : ''}"><div class="who2"><b>${m.who}</b><span>${m.spec}</span></div><div class="ai-badges"><span class="ai-badge">${SI.shield} Citas verificadas</span><span class="ai-badge gold">${SI.spark} Hardman IA</span></div></div>`
+        + `<div class="ai-reply-body">${m.r}</div>`
+        + `<div class="ai-reply-foot rv"><button type="button" class="ai-act" data-act="copy" aria-label="Copiar respuesta" title="Copiar respuesta">${SI.copy}</button><button type="button" class="ai-act" data-act="like" aria-label="Buena respuesta" title="Útil">${SI.thumb}</button><button type="button" class="ai-act" data-act="regen" aria-label="Regenerar" title="Repetir demostración">${SI.refresh}</button><span class="ai-time">${SI.clock} Respondió en ${secs} s</span></div>`;
+      body.appendChild(r);
+      r.querySelectorAll('.ai-act').forEach((ab) => ab.addEventListener('click', () => {
+        const act = ab.dataset.act;
+        if (act === 'regen') { play(cur); return; }
+        ab.style.color = 'var(--ok)'; ab.style.background = 'var(--ok-bg)';
+        if (act === 'copy') { ab.innerHTML = SI.check; setTimeout(() => { ab.innerHTML = SI.copy; ab.style.color = ''; ab.style.background = ''; }, 1400); }
+      }));
       requestAnimationFrame(() => r.classList.add('in')); await sleep(220, t);
       for (const el of r.querySelectorAll('.rv')) { el.classList.add('in'); smoothDown(); await sleep(340, t); }
       await sleep(260, t); smoothDown();
