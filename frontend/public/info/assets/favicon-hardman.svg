@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="34" fill="#0E1424"/>
+  <rect x="4" y="4" width="172" height="172" rx="30" fill="none" stroke="#B8923F" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="90" y="96" text-anchor="middle" font-family="'Outfit','Segoe UI',Arial,sans-serif" font-size="27" font-weight="500" letter-spacing="3.5" fill="#F6F4EE">HARDMAN</text>
+  <rect x="46" y="114" width="88" height="4" rx="2" fill="#B8923F"/>
+</svg>
