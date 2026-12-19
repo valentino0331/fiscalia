@@ -34,6 +34,7 @@ export class ProviderExecutionError extends Error {
 export class ProviderAdapter {
   private static readonly AUTHORIZED_PROVIDER: AiProviderName = 'openrouter';
   private static readonly CANONICAL_MODEL = 'anthropic/claude-haiku-5.5';
+  private static readonly MAX_CONTINUATIONS = 2;
 
   /**
    * Ejecuta la llamada generativa unificada a través de OpenRouter (Claude Haiku 5.5 / GPT-5 Mini / GPT-4o Mini)
@@ -144,12 +145,16 @@ export class ProviderAdapter {
       }
 
       let outputText = '';
+      let finishReason: string | null = null;
 
       if (isStream && res.body) {
-        outputText = await this.readStreamSSE(res.body, onChunk);
+        const streamResult = await this.readStreamSSE(res.body, onChunk);
+        outputText = streamResult.text;
+        finishReason = streamResult.finishReason;
       } else {
         const data: any = await res.json();
         outputText = data.choices?.[0]?.message?.content || '';
+        finishReason = data.choices?.[0]?.finish_reason || null;
       }
 
       // 4. Detección y manejo resiliente de respuestas vacías
@@ -191,6 +196,69 @@ export class ProviderAdapter {
         );
       }
 
+      // OpenRouter puede cerrar la generación legítimamente por el límite de salida
+      // (`finish_reason: length`). Continuar aquí evita dejar el escrito a mitad.
+      for (let continuation = 0; continuation < this.MAX_CONTINUATIONS && finishReason === 'length'; continuation++) {
+        if (controller.signal.aborted || externalSignal?.aborted) break;
+
+        if (isStream && onChunk) onChunk('\n\n');
+
+        const continuationMessages = [
+          ...budget.sanitizedMessages,
+          { role: 'assistant', content: outputText },
+          {
+            role: 'user',
+            content:
+              'La respuesta anterior alcanzó el límite de salida y quedó incompleta. ' +
+              'Continúa inmediatamente después del último texto emitido, sin repetir títulos, párrafos, avisos ni argumentos ya incluidos. ' +
+              'Completa la sección interrumpida y, si corresponde, todas las secciones finales pendientes.',
+          },
+        ];
+        const continuationBudget = ContextManager.calculateTokenBudget(
+          effectiveModel,
+          continuationMessages,
+          budget.maxTokens
+        );
+
+        const continuationPayload: Record<string, any> = {
+          model: effectiveModel,
+          messages: continuationBudget.sanitizedMessages,
+          temperature: typeof temperature === 'number' ? temperature : 0.0,
+          max_tokens: continuationBudget.maxTokens,
+          stream: isStream,
+        };
+
+        try {
+          const continuationRes = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(continuationPayload),
+            signal: controller.signal,
+          });
+
+          if (!continuationRes.ok) break;
+
+          let continuationText = '';
+          let continuationFinishReason: string | null = null;
+          if (isStream && continuationRes.body) {
+            const continuationStream = await this.readStreamSSE(continuationRes.body, onChunk);
+            continuationText = continuationStream.text;
+            continuationFinishReason = continuationStream.finishReason;
+          } else {
+            const continuationData: any = await continuationRes.json();
+            continuationText = continuationData.choices?.[0]?.message?.content || '';
+            continuationFinishReason = continuationData.choices?.[0]?.finish_reason || null;
+          }
+
+          if (!continuationText.trim()) break;
+
+          outputText += '\n\n' + continuationText.trim();
+          finishReason = continuationFinishReason;
+        } catch {
+          break;
+        }
+      }
+
       return {
         text: outputText,
         provider: 'openrouter',
@@ -212,11 +280,15 @@ export class ProviderAdapter {
   /**
    * Procesa el flujo Server-Sent Events (SSE) de OpenRouter
    */
-  private static async readStreamSSE(body: any, onChunk?: (chunk: string) => void): Promise<string> {
+  private static async readStreamSSE(
+    body: any,
+    onChunk?: (chunk: string) => void
+  ): Promise<{ text: string; finishReason: string | null }> {
     const reader = body.getReader();
     const decoder = new TextDecoder('utf-8');
     let fullText = '';
     let buffer = '';
+    let finishReason: string | null = null;
 
     while (true) {
       const { done, value } = await reader.read();
@@ -235,6 +307,8 @@ export class ProviderAdapter {
         try {
           const parsed = JSON.parse(dataStr);
           const chunk = parsed.choices?.[0]?.delta?.content || '';
+          const parsedFinishReason = parsed.choices?.[0]?.finish_reason;
+          if (parsedFinishReason) finishReason = parsedFinishReason;
           if (chunk) {
             fullText += chunk;
             if (onChunk) onChunk(chunk);
@@ -244,6 +318,25 @@ export class ProviderAdapter {
         }
       }
     }
-    return fullText;
+    if (buffer.trim()) {
+      const dataStr = buffer.trim().startsWith('data:')
+        ? buffer.trim().slice(5).trim()
+        : '';
+      if (dataStr && dataStr !== '[DONE]') {
+        try {
+          const parsed = JSON.parse(dataStr);
+          const chunk = parsed.choices?.[0]?.delta?.content || '';
+          const parsedFinishReason = parsed.choices?.[0]?.finish_reason;
+          if (parsedFinishReason) finishReason = parsedFinishReason;
+          if (chunk) {
+            fullText += chunk;
+            if (onChunk) onChunk(chunk);
+          }
+        } catch {
+          // Ignorar chunk residual mal formateado
+        }
+      }
+    }
+    return { text: fullText, finishReason };
   }
 }

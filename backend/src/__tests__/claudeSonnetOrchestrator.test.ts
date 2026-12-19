@@ -126,7 +126,43 @@ describe('PRUEBAS OBLIGATORIAS — Claude Haiku 5.5 Single Generative Model & Sy
     ).rejects.toThrow(/Respuesta vacía/);
   });
 
-  it('5. CircuitBreaker classifies 429 rate limit, extracts retryAfterSeconds, and actions FALLBACK_NEXT', () => {
+  it('5. ProviderAdapter automatically continues a non-stream response cut by the token limit', async () => {
+    process.env.OPENROUTER_API_KEY = 'mock-key';
+
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          choices: [{ message: { content: 'Primera parte incompleta' }, finish_reason: 'length' }],
+        }),
+      } as any)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          choices: [{ message: { content: 'segunda parte final' }, finish_reason: 'stop' }],
+        }),
+      } as any);
+
+    const result = await ProviderAdapter.executeCandidate(
+      {
+        provider: 'openrouter',
+        model: 'anthropic/claude-haiku-5.5',
+        maxTokens: 1000,
+        temperature: 0.0,
+        timeoutMs: 10000,
+      },
+      [{ role: 'user', content: 'Redacta una estrategia completa' }],
+      false
+    );
+
+    expect(result.text).toBe('Primera parte incompleta\n\nsegunda parte final');
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('6. CircuitBreaker classifies 429 rate limit, extracts retryAfterSeconds, and actions FALLBACK_NEXT', () => {
     const err = {
       statusCode: 429,
       message: 'Rate limit exceeded: deepseek or sonnet rate limited. retry-after: 35',
