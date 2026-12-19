@@ -62,7 +62,7 @@
         "url": "https://hardman.lat/",
         "offers": {
           "@type": "Offer",
-          "price": "39.90",
+          "price": "29.90",
           "priceCurrency": "PEN"
         }
       }
@@ -553,6 +553,41 @@
       gap: 12px;
       margin-bottom: 22px;
     }
+
+    .christmas-offer {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      padding: 20px 22px;
+      border: 1px solid rgba(244, 215, 119, 0.62);
+      border-radius: 20px;
+      color: #fffdf8;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.16) 1px, transparent 1.8px) 0 0 / 22px 22px,
+        linear-gradient(120deg, #0d4a30 0%, #123a2c 62%, #70242b 100%);
+      box-shadow: 0 16px 38px rgba(13, 53, 38, 0.2);
+    }
+
+    .christmas-offer-icon { flex: 0 0 auto; font-size: 38px; line-height: 1; }
+    .christmas-offer-content { min-width: 0; flex: 1; }
+    .christmas-offer-title { margin-bottom: 4px; color: #ffe49a; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; }
+    .christmas-offer-note { margin-bottom: 12px; color: rgba(255, 253, 248, 0.82); font-size: 12px; }
+    .christmas-offer-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .christmas-offer-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+    }
+    .christmas-offer-price b { color: #fffdf8; font-size: 11px; }
+    .christmas-offer-price del { color: rgba(255, 253, 248, 0.62); font-size: 11px; }
+    .christmas-offer-price strong { color: #ffe49a; font-size: 16px; }
 
     .avatar-stack {
       display: flex;
@@ -2270,6 +2305,9 @@
       .nav-toggle { display: inline-flex; }
       .brand img { height: 22px; }
       .hero { min-height: auto; padding: 18px 0 28px; }
+      .christmas-offer { padding: 18px; }
+      .christmas-offer-prices { grid-template-columns: 1fr; }
+      .christmas-offer-icon { font-size: 30px; }
       .hero-sphere-stage { height: 320px; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .stat-cell { padding: 26px 16px; border-top: 1px solid rgba(255, 255, 255, 0.10); }
@@ -2306,7 +2344,7 @@
   <div class="top-pill-wrap">
     <div class="top-pill">
       <span data-i18n="topBar">Hardman 2026 · 8 especialistas con IA entrenados en derecho peruano y normativa SPIJ vigente</span>
-      <a href="#planes" data-i18n="topBarLink">Ver planes desde S/ 39.90</a>
+      <a href="#planes" data-i18n="topBarLink">Ver planes desde S/ 29.90</a>
     </div>
   </div>
 
@@ -2361,6 +2399,17 @@
 
       <div class="wrap">
         <div class="hero-inner">
+          <aside class="christmas-offer" aria-label="Oferta navideña de planes Hardman">
+            <span class="christmas-offer-icon" aria-hidden="true">🎄</span>
+            <div class="christmas-offer-content">
+              <div class="christmas-offer-title">OFERTA NAVIDEÑA</div>
+              <p class="christmas-offer-note">Precios especiales por tiempo limitado</p>
+              <div class="christmas-offer-prices">
+                <div class="christmas-offer-price"><b>Plan Junior</b><del>S/ 59.90</del><strong>S/ 29.90</strong></div>
+                <div class="christmas-offer-price"><b>Plan Senior</b><del>S/ 89.90</del><strong>S/ 69.90</strong></div>
+              </div>
+            </div>
+          </aside>
           <div class="hero-proof">
             <div class="avatar-stack">
               <img src="/info/assets/agents/valentina.jpg" alt="Valentina">
@@ -2397,7 +2446,7 @@
 
           <div class="hero-ctas">
             <a class="btn btn-dark" href="#planes" id="heroBoostBtn">
-              <span data-i18n="heroCta1">Ver planes desde S/ 39.90</span>
+              <span data-i18n="heroCta1">Ver planes desde S/ 29.90</span>
               <span class="arr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
             <a class="btn btn-outline" href="#producto" data-i18n="heroCta2">Ver cómo funciona</a>
@@ -2632,7 +2681,7 @@
         <div class="ramas-foot">
           <p>¿Te llega una consulta fuera de tu especialidad? El sistema te deriva al agente indicado con el expediente cargado.</p>
           <a class="btn btn-dark" href="#planes">
-            Ver planes desde S/ 39.90
+            Ver planes desde S/ 29.90
             <span class="arr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </div>
@@ -2861,7 +2910,7 @@
               <h3>Para el abogado independiente</h3>
               <p class="plan-desc">Ideal para dejar de redactar escritos de madrugada y resolver consultas diarias con rapidez.</p>
               <div class="plan-price">
-                <b>S/ 39.90</b>
+                <b>S/ 29.90</b>
                 <span>/ mes</span>
               </div>
               <table class="plan-specs">
@@ -2875,7 +2924,7 @@
             </div>
             <div>
               <a class="btn btn-dark buy" href="https://pay.hotmart.com/M108783536U?off=ld5wiuv5" target="_top">
-                Activar Plan Junior · S/ 39.90/mes
+                Activar Plan Junior · S/ 29.90/mes
               </a>
               <p class="plan-pay-note">Pagas con tarjeta, Yape o Plin · Acceso inmediato</p>
             </div>
@@ -2923,7 +2972,7 @@
             <button type="button" class="j-step on" data-jstep="0" role="tab" aria-selected="true">
               <span class="j-dot">01</span>
               <b>Eliges tu plan</b>
-              <small>Junior S/ 39.90 o Senior S/ 69.90</small>
+              <small>Junior S/ 29.90 o Senior S/ 69.90</small>
             </button>
             <button type="button" class="j-step" data-jstep="1" role="tab" aria-selected="false">
               <span class="j-dot">02</span>
@@ -3016,7 +3065,7 @@
             <span class="arr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="btn btn-outline-light buy" href="https://pay.hotmart.com/M108783536U?off=ld5wiuv5" target="_top">
-            Activar Plan Junior · S/ 39.90/mes
+            Activar Plan Junior · S/ 29.90/mes
           </a>
         </div>
       </div>
@@ -3059,7 +3108,7 @@
         <div class="foot-col">
           <b>Planes y Acceso</b>
           <ul>
-            <li><a href="#planes">Plan Junior · S/ 39.90</a></li>
+            <li><a href="#planes">Plan Junior · S/ 29.90</a></li>
             <li><a href="#planes">Plan Senior · S/ 69.90</a></li>
             <li><a href="#garantia">Garantía de 7 días</a></li>
             <li><a href="https://hardman.lat/login">Iniciar sesión</a></li>
@@ -3886,7 +3935,7 @@
         card: `<div class="js-card">
           <div class="mail-head"><b>Checkout Hardman</b><span>Suscripción mensual</span></div>
           <div class="mail-creds">
-            <div><span>Plan Junior</span><b>S/ 39.90 / mes · 50 consultas</b></div>
+            <div><span>Plan Junior</span><b>S/ 29.90 / mes · 50 consultas</b></div>
             <div><span>Plan Senior</span><b>S/ 69.90 / mes · 250 consultas</b></div>
           </div>
           <span class="pay-ok">✓ Garantía de devolución de 7 días</span>
@@ -3959,22 +4008,22 @@
     const I18N = {
       es: {
         topBar: 'Hardman 2026 · 8 especialistas con IA entrenados en derecho peruano y normativa SPIJ vigente',
-        topBarLink: 'Ver planes desde S/ 39.90',
+        topBarLink: 'Ver planes desde S/ 29.90',
         navProd: 'Producto', navSpec: 'Especialistas', navPriv: 'Privacidad', navPlans: 'Planes', navFaq: 'Preguntas', navLogin: 'Entrar ↗', navCta: 'Ver planes',
         heroProof: '+500 abogados peruanos usan Hardman',
         heroH1: 'Tu escrito de 4 horas, listo en <span class="accent-text">4 minutos.</span>',
         heroSub: '8 especialistas con IA en derecho peruano, uno por rama. Redactan, leen expedientes y citan la norma vigente.',
-        heroSeeHow: 'Ver cómo lo hace →', heroCta1: 'Ver planes desde S/ 39.90', heroCta2: 'Ver cómo funciona', heroMicro: 'Acceso inmediato · Garantía 7 días',
+        heroSeeHow: 'Ver cómo lo hace →', heroCta1: 'Ver planes desde S/ 29.90', heroCta2: 'Ver cómo funciona', heroMicro: 'Acceso inmediato · Garantía 7 días',
         closeH2: 'Tu próximo escrito, en minutos.', closeSub: 'Acceso inmediato · Pagas con tarjeta, Yape o Plin · Garantía de 7 días.'
       },
       en: {
         topBar: 'Hardman 2026 · 8 AI Legal Specialists trained in Peruvian Law & active SPIJ statutes',
-        topBarLink: 'View plans from S/ 39.90',
+        topBarLink: 'View plans from S/ 29.90',
         navProd: 'Product', navSpec: 'Specialists', navPriv: 'Privacy', navPlans: 'Plans', navFaq: 'FAQ', navLogin: 'Sign in ↗', navCta: 'View plans',
         heroProof: '+500 Peruvian lawyers use Hardman',
         heroH1: 'Your 4-hour legal brief, ready in <span class="accent-text">4 minutes.</span>',
         heroSub: '8 specialized Peruvian law AI agents, one per practice area. Draft briefs, review case files, and cite active statutes.',
-        heroSeeHow: 'See how it works →', heroCta1: 'View plans from S/ 39.90', heroCta2: 'See how it works', heroMicro: 'Instant access · 7-day guarantee',
+        heroSeeHow: 'See how it works →', heroCta1: 'View plans from S/ 29.90', heroCta2: 'See how it works', heroMicro: 'Instant access · 7-day guarantee',
         closeH2: 'Your next legal brief, in minutes.', closeSub: 'Instant access · Pay with card, Yape, or Plin · 7-day guarantee.'
       }
     };
