@@ -112,13 +112,13 @@ webhooksRouter.post('/hotmart', async (req, res) => {
       const periodEnd = new Date();
       periodEnd.setDate(periodEnd.getDate() + 30);
 
-      // Detectar plan dinámicamente según código exacto de oferta Hotmart, nombre de plan o precio (Junior: S/39.90, Senior: S/69.90)
+      // Detectar plan dinámicamente según código exacto de oferta Hotmart, nombre de plan o precio (Junior: S/39.90, Senior: S/59.90)
       const rawPlanName = String(data?.subscription?.plan?.name || '').toLowerCase().trim();
       const rawOffer = String(data?.purchase?.offer?.code || data?.purchase?.offer?.name || '').toLowerCase().trim();
       const priceVal = Number(data?.purchase?.price?.value ?? data?.purchase?.original_offer_price?.value ?? 0);
 
-      // zw3o4x98 / ayixxvun = Senior (S/ 69.90), ld5wiuv5 / hm1anfcw = Junior (S/ 39.90)
-      const isSenior = rawOffer === 'zw3o4x98' || rawOffer === 'ayixxvun' || rawPlanName.includes('senior') || rawOffer.includes('senior') || priceVal >= 60;
+      // zw3o4x98 / ayixxvun = Senior (S/ 59.90), ld5wiuv5 / hm1anfcw = Junior (S/ 39.90)
+      const isSenior = rawOffer === 'zw3o4x98' || rawOffer === 'ayixxvun' || rawPlanName.includes('senior') || rawOffer.includes('senior') || priceVal >= 50;
       const assignedPlan: 'junior' | 'senior' = isSenior ? 'senior' : 'junior';
 
       const rawBuyerName = data?.buyer?.name;
@@ -350,7 +350,7 @@ webhooksRouter.post('/mercadopago', async (req, res) => {
 
       const priceVal = Number(payment?.transaction_amount || 0);
       const description = String(payment?.description || '').toLowerCase();
-      const isSenior = priceVal >= 60 || description.includes('senior') || description.includes('79') || description.includes('69');
+      const isSenior = priceVal >= 50 || description.includes('senior') || description.includes('79') || description.includes('69') || description.includes('59');
       const assignedPlan: 'junior' | 'senior' = isSenior ? 'senior' : 'junior';
 
       const firstName = payment?.payer?.first_name || '';

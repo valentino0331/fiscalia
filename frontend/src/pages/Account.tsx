@@ -307,7 +307,7 @@ export default function Account() {
                     </span>
                   </div>
                   <h4 className="text-[15px] font-light text-white">
-                    {data?.subscription?.plan === 'junior' || data?.subscription?.plan === 'normal' ? 'Membresía Junior (S/ 39.90/mes)' : 'Membresía Senior (S/ 69.90/mes)'}
+                    {data?.subscription?.plan === 'junior' || data?.subscription?.plan === 'normal' ? 'Membresía Junior (S/ 39.90/mes)' : 'Membresía Senior (S/ 59.90/mes)'}
                   </h4>
                   <p className="text-[11px] font-light" style={{ color: 'rgba(255,255,255,0.40)' }}>
                     {data?.subscription?.plan === 'junior' || data?.subscription?.plan === 'normal'
@@ -393,7 +393,7 @@ export default function Account() {
                           PLAN SENIOR
                         </span>
                         <div className="text-lg font-bold text-white mt-0.5">
-                          S/ 69.90 <span className="text-[11px] font-normal text-white/50">/ mes</span>
+                          S/ 59.90 <span className="text-[11px] font-normal text-white/50">/ mes</span>
                         </div>
                       </div>
                       {(data?.subscription?.plan !== 'junior' && data?.subscription?.plan !== 'normal') && (
@@ -437,7 +437,7 @@ export default function Account() {
                         style={{ background: '#c9a84c' }}
                       >
                         <Zap size={13} />
-                        Actualizar a Plan Senior (S/ 69.90)
+                        Actualizar a Plan Senior (S/ 59.90)
                       </a>
                     )}
                   </div>

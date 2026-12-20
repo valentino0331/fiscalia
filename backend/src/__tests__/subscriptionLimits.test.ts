@@ -55,15 +55,16 @@ describe('Subscription & Plan Limits Logic', () => {
       const p = String(planName || '').toLowerCase().trim();
       const o = String(offer || '').toLowerCase().trim();
       const pr = Number(price || 0);
-      return (o === 'ayixxvun' || p.includes('senior') || o.includes('senior') || pr >= 60) ? 'senior' : 'junior';
+      return (o === 'ayixxvun' || p.includes('senior') || o.includes('senior') || pr >= 50) ? 'senior' : 'junior';
     };
 
     expect(resolvePlan('Junior', 'oferta_junior', 39)).toBe('junior');
-    expect(resolvePlan('Senior', 'oferta_senior', 69)).toBe('senior');
+    expect(resolvePlan('Senior', 'oferta_senior', 59.9)).toBe('senior');
     expect(resolvePlan('', 'hm1anfcw', 0)).toBe('junior');
     expect(resolvePlan('', 'ayixxvun', 0)).toBe('senior');
     expect(resolvePlan('', '', 39)).toBe('junior');
-    expect(resolvePlan('', '', 69)).toBe('senior');
+    expect(resolvePlan('', '', 59.9)).toBe('senior');
+    expect(resolvePlan('', '', 49.9)).toBe('junior');
     expect(resolvePlan('Plan Junior Abogados', '', 0)).toBe('junior');
     expect(resolvePlan('Plan Senior Ilimitado', '', 0)).toBe('senior');
   });
