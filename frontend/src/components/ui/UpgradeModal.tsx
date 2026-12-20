@@ -98,7 +98,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                   </div>
 
                   <a
-                    href="https://pay.hotmart.com/M108783536U?off=ld5wiuv5"
+                    href="https://pay.hotmart.com/M108783536U?off=ld5wiuv5&checkoutMode=6&bid=1797733613730"
                     target="_blank"
                     rel="noreferrer"
                     className="w-full py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all text-white border border-white/20 hover:border-[#dfbe63] hover:text-[#dfbe63] bg-white/5"
@@ -151,7 +151,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                   </div>
 
                   <a
-                    href="https://pay.hotmart.com/M108783536U?off=zw3o4x98"
+                    href="https://pay.hotmart.com/M108783536U?off=zw3o4x98&checkoutMode=6&bid=1797733593875"
                     target="_blank"
                     rel="noreferrer"
                     className="w-full py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all text-black hover:opacity-95 shadow-md"
@@ -318,7 +318,7 @@ export default function UpgradeModal({ isOpen, onClose, usage, title, subtitle }
                 </ul>
 
                 <a
-                  href="https://pay.hotmart.com/M108783536U?off=zw3o4x98"
+                  href="https://pay.hotmart.com/M108783536U?off=zw3o4x98&checkoutMode=6&bid=1797733593875"
                   target="_blank"
                   rel="noreferrer"
                   className="w-full py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all text-black hover:opacity-90 shadow-md"
