@@ -571,23 +571,59 @@
 
     .christmas-offer-icon { flex: 0 0 auto; font-size: 38px; line-height: 1; }
     .christmas-offer-content { min-width: 0; flex: 1; }
-    .christmas-offer-title { margin-bottom: 4px; color: #ffe49a; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; }
-    .christmas-offer-note { margin-bottom: 12px; color: rgba(255, 253, 248, 0.82); font-size: 12px; }
-    .christmas-offer-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .christmas-offer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .christmas-offer-title { color: #ffe49a; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; }
+    .christmas-offer-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 228, 154, 0.18);
+      border: 1px solid rgba(255, 228, 154, 0.55);
+      color: #ffe49a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .christmas-offer-note { margin-bottom: 12px; color: rgba(255, 253, 248, 0.86); font-size: 12.5px; }
+    .christmas-offer-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .christmas-offer-price {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .christmas-offer-price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .christmas-offer-price b { color: #fffdf8; font-size: 12px; font-weight: 600; }
+    .christmas-offer-save {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(46, 204, 113, 0.22);
+      border: 1px solid rgba(126, 242, 173, 0.5);
+      color: #a9f8c8;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .christmas-offer-price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 7px;
-      padding: 9px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 11px;
-      background: rgba(0, 0, 0, 0.18);
-      white-space: nowrap;
+      gap: 8px;
     }
-    .christmas-offer-price b { color: #fffdf8; font-size: 11px; }
-    .christmas-offer-price del { color: rgba(255, 253, 248, 0.62); font-size: 11px; }
-    .christmas-offer-price strong { color: #ffe49a; font-size: 16px; }
+    .christmas-offer-price del { color: rgba(255, 253, 248, 0.65); font-size: 11.5px; }
+    .christmas-offer-price strong { color: #ffe49a; font-size: 17px; font-weight: 700; }
+    .christmas-offer-price strong small { font-size: 11px; font-weight: 400; color: rgba(255, 253, 248, 0.78); margin-left: 2px; }
 
     .avatar-stack {
       display: flex;
@@ -1770,6 +1806,37 @@
     .plan-desc { font-size: 14.5px; color: var(--mu); margin-bottom: 20px; }
     .plan-card.senior .plan-desc { color: rgba(255, 255, 255, 0.76); }
 
+    .plan-was {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .plan-was del {
+      font-size: 14px;
+      color: var(--mu);
+      text-decoration-color: #c0392b;
+      text-decoration-thickness: 1.5px;
+    }
+    .plan-card.senior .plan-was del { color: rgba(255, 255, 255, 0.62); text-decoration-color: #ff9c93; }
+    .plan-save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(13, 74, 48, 0.10);
+      border: 1px solid rgba(13, 74, 48, 0.26);
+      color: #0d4a30;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .plan-card.senior .plan-save-pill {
+      background: rgba(255, 228, 154, 0.16);
+      border-color: rgba(255, 228, 154, 0.45);
+      color: #ffe49a;
+    }
     .plan-price { display: flex; align-items: baseline; gap: 8px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
     .plan-card.senior .plan-price { border-bottom-color: rgba(255, 255, 255, 0.16); }
     .plan-price b { font-size: 46px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -1842,6 +1909,31 @@
     .pay-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .pay-pill { padding: 6px 12px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line-strong); font-size: 12px; font-weight: 500; }
     .pay-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ok); background: var(--ok-bg); padding: 5px 11px; border-radius: 999px; }
+    .mail-spam-alert {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FFF8E6;
+      border: 1px solid rgba(184, 146, 63, 0.48);
+      color: #6B4D0E;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .mail-spam-alert b { color: #3F2C05; font-weight: 600; }
+    .journey-spam-note {
+      margin-top: 18px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: #FFF9EB;
+      border: 1px solid rgba(184, 146, 63, 0.42);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .journey-spam-note b { font-weight: 600; color: #5C4108; }
 
     /* ================= 3.12 GARANTÍA DE 7 DÍAS ================= */
     .gar-box {
@@ -2402,11 +2494,20 @@
           <aside class="christmas-offer" aria-label="Oferta navideña de planes Hardman">
             <span class="christmas-offer-icon" aria-hidden="true">🎄</span>
             <div class="christmas-offer-content">
-              <div class="christmas-offer-title">OFERTA NAVIDEÑA</div>
-              <p class="christmas-offer-note">Precios especiales por tiempo limitado</p>
+              <div class="christmas-offer-head">
+                <div class="christmas-offer-title">OFERTA NAVIDEÑA</div>
+                <span class="christmas-offer-pill">AHORRAS S/ 30.00 / MES</span>
+              </div>
+              <p class="christmas-offer-note">Precios especiales por tiempo limitado — S/ 30.00 menos frente al precio regular</p>
               <div class="christmas-offer-prices">
-                <div class="christmas-offer-price"><b>Plan Junior</b><del>S/ 59.90</del><strong>S/ 29.90</strong></div>
-                <div class="christmas-offer-price"><b>Plan Senior</b><del>S/ 89.90</del><strong>S/ 59.90</strong></div>
+                <div class="christmas-offer-price">
+                  <div class="christmas-offer-price-top"><b>Plan Junior</b><span class="christmas-offer-save">-S/ 30.00 (50% dcto.)</span></div>
+                  <div class="christmas-offer-price-row"><del>Antes S/ 59.90</del><strong>S/ 29.90<small>/mes</small></strong></div>
+                </div>
+                <div class="christmas-offer-price">
+                  <div class="christmas-offer-price-top"><b>Plan Senior</b><span class="christmas-offer-save">-S/ 30.00 (33% dcto.)</span></div>
+                  <div class="christmas-offer-price-row"><del>Antes S/ 89.90</del><strong>S/ 59.90<small>/mes</small></strong></div>
+                </div>
               </div>
             </div>
           </aside>
@@ -2909,6 +3010,10 @@
               <div class="plan-name">Plan Junior</div>
               <h3>Para el abogado independiente</h3>
               <p class="plan-desc">Ideal para dejar de redactar escritos de madrugada y resolver consultas diarias con rapidez.</p>
+              <div class="plan-was">
+                <del>Antes S/ 59.90</del>
+                <span class="plan-save-pill">🎄 Oferta navideña · Ahorras S/ 30.00</span>
+              </div>
               <div class="plan-price">
                 <b>S/ 29.90</b>
                 <span>/ mes</span>
@@ -2935,6 +3040,10 @@
               <div class="plan-name">Plan Senior</div>
               <h3>Para carga procesal alta y estudios</h3>
               <p class="plan-desc">Cinco veces más capacidad, lectura de expedientes pesados de hasta 30 MB y atención directa.</p>
+              <div class="plan-was">
+                <del>Antes S/ 89.90</del>
+                <span class="plan-save-pill">🎄 Oferta navideña · Ahorras S/ 30.00</span>
+              </div>
               <div class="plan-price">
                 <b>S/ 59.90</b>
                 <span>/ mes</span>
@@ -2982,7 +3091,7 @@
             <button type="button" class="j-step" data-jstep="2" role="tab" aria-selected="false">
               <span class="j-dot">03</span>
               <b>Recibes tu correo</b>
-              <small>Llegan tus credenciales de acceso</small>
+              <small>Llega en No deseados o Spam</small>
             </button>
             <button type="button" class="j-step" data-jstep="3" role="tab" aria-selected="false">
               <span class="j-dot">04</span>
@@ -2992,6 +3101,10 @@
           </div>
 
           <div class="journey-stage" id="journeyStage"></div>
+          <div class="journey-spam-note" role="note">
+            <span aria-hidden="true">📩</span>
+            <span><b>Importante al recibir tus credenciales:</b> El correo oficial de Hardman llega a tu carpeta de <b>No deseados o Spam</b> (no a la bandeja de entrada). Revísala apenas completes tu pago.</span>
+          </div>
         </div>
       </div>
     </section>
@@ -3032,7 +3145,7 @@
           </details>
           <details>
             <summary>¿Puedo pagar con Yape o Plin?<span class="faq-plus">+</span></summary>
-            <p>Sí. En la pantalla de pago de Hotmart puedes elegir tarjeta de débito/crédito o PagoEfectivo para pagar desde tu app de Yape, Plin o banca móvil en soles. Apenas se confirma el pago, tus credenciales llegan a tu correo.</p>
+            <p>Sí. En la pantalla de pago de Hotmart puedes elegir tarjeta de débito/crédito o PagoEfectivo para pagar desde tu app de Yape, Plin o banca móvil en soles. Apenas se confirma el pago, tus credenciales llegan a tu correo (revisa tu carpeta de No deseados o Spam, ya que el correo de Hardman llega ahí y no a la bandeja de entrada).</p>
           </details>
           <details>
             <summary>¿La IA se equivoca o inventa normas peruanas?<span class="faq-plus">+</span></summary>
@@ -3048,7 +3161,7 @@
           </details>
           <details>
             <summary>¿Cómo recibo mi acceso y cómo cancelo si no deseo continuar?<span class="faq-plus">+</span></summary>
-            <p>Recibes tu usuario y contraseña por correo electrónico inmediatamente después del pago. No existe contrato de permanencia: puedes cancelar la renovación en cualquier momento desde tu panel de Hotmart y cuentas con 7 días de garantía de reembolso.</p>
+            <p>Recibes tu usuario y contraseña por correo electrónico inmediatamente después del pago — ten en cuenta que el correo de Hardman llega a tu carpeta de No deseados o Spam, no a la bandeja de entrada. No existe contrato de permanencia: puedes cancelar la renovación en cualquier momento desde tu panel de Hotmart y cuentas con 7 días de garantía de reembolso.</p>
           </details>
         </div>
       </div>
@@ -3244,7 +3357,7 @@
 
       <div id="exit-lead-success" style="display:none;padding:18px;border-radius:14px;background:var(--ok-bg);color:var(--ok);text-align:center">
         <strong style="display:block;font-size:16px;margin-bottom:4px">¡Solicitud registrada, Dr(a)!</strong>
-        <span style="font-size:13.5px">Revisa tu bandeja de entrada para descargar los modelos editables en Word.</span>
+        <span style="font-size:13.5px">Revisa tu carpeta de No deseados o Spam (el correo de Hardman llega ahí, no en bandeja de entrada) para descargar los modelos editables en Word.</span>
       </div>
 
       <p class="exit-privacy">Libre de spam · Datos protegidos bajo la Ley N° 29733.</p>
@@ -3933,10 +4046,10 @@
         title: 'Escoges Plan Junior o Plan Senior según tu volumen mensual',
         desc: 'Ambos incluyen los 8 especialistas, descarga en Word y citas vigentes. Sin permanencia y con garantía de 7 días.',
         card: `<div class="js-card">
-          <div class="mail-head"><b>Checkout Hardman</b><span>Suscripción mensual</span></div>
+          <div class="mail-head"><b>Checkout Hardman · Oferta Navideña</b><span>Suscripción mensual</span></div>
           <div class="mail-creds">
-            <div><span>Plan Junior</span><b>S/ 29.90 / mes · 50 consultas</b></div>
-            <div><span>Plan Senior</span><b>S/ 59.90 / mes · 250 consultas</b></div>
+            <div><span>Plan Junior <small style="text-decoration:line-through;opacity:.65">S/ 59.90</small></span><b>S/ 29.90 / mes (ahorras S/ 30)</b></div>
+            <div><span>Plan Senior <small style="text-decoration:line-through;opacity:.65">S/ 89.90</small></span><b>S/ 59.90 / mes (ahorras S/ 30)</b></div>
           </div>
           <span class="pay-ok">✓ Garantía de devolución de 7 días</span>
         </div>`
@@ -3958,10 +4071,10 @@
       },
       {
         kicker: 'Paso 03 de 04 · Credenciales al correo',
-        title: 'Recibes el correo oficial de Hardman con tu acceso privado',
-        desc: 'En segundos llega a la bandeja de entrada del correo con el que pagaste tu enlace directo, usuario y contraseña de ingreso.',
+        title: 'Recibes el correo oficial de Hardman en No deseados o Spam',
+        desc: 'En segundos llega al correo con el que pagaste tu enlace directo, usuario y contraseña. Importante: el correo de Hardman llega a la carpeta de No deseados o Spam, no a la bandeja de entrada.',
         card: `<div class="js-card">
-          <div class="mail-head"><span>De: <b>Hardman &lt;accesos@hardman.lat&gt;</b></span><span>Ahora mismo</span></div>
+          <div class="mail-head"><span>De: <b>Hardman &lt;accesos@hardman.lat&gt;</b></span><span>Carpeta: <b>No deseados / Spam</b></span></div>
           <div class="mail-subj">¡Bienvenido a Hardman! Aquí tienes tus credenciales de acceso</div>
           <div class="mail-creds">
             <div><span>Plataforma</span><b>https://hardman.lat/login</b></div>
@@ -3969,6 +4082,7 @@
             <div><span>Contraseña inicial</span><b>Hdm-••••-2026</b></div>
           </div>
           <span class="pay-ok">✓ Listo para entrar a tu despacho</span>
+          <div class="mail-spam-alert">⚠ <b>Búscalo en No deseados o Spam:</b> el correo de acceso no llega a la bandeja de entrada principal.</div>
         </div>`
       },
       {
